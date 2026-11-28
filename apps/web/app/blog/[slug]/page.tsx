@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/landing/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Markdown } from "@/components/blog/markdown"
+import { CoffeeLink } from "@/components/coffee-link"
 import { extractFaq, getAllPosts, getPost } from "@/lib/blog"
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"
@@ -150,6 +151,7 @@ export default async function BlogPostPage({
               </a>
               , builder of PeakStreak.
             </p>
+            <CoffeeLink className="mt-4" />
           </header>
 
           <Markdown>{post.content}</Markdown>

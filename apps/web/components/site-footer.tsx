@@ -1,7 +1,7 @@
 import Link from "next/link"
-import { Coffee } from "lucide-react"
 
 import { Wordmark } from "@/components/wordmark"
+import { CoffeeLink } from "@/components/coffee-link"
 
 // Brand logos as inline SVGs — lucide-react dropped its brand/social icons, so
 // GitHub and X are hand-embedded here rather than imported.
@@ -23,7 +23,6 @@ function XIcon(props: React.SVGProps<SVGSVGElement>) {
 
 const GITHUB_URL = "https://github.com/RachitSinghh"
 const X_URL = "https://x.com/rachiitfr"
-const COFFEE_URL = "https://buymeacoffee.com/rachitsingz"
 
 const LINK_COLUMNS = [
   {
@@ -76,16 +75,8 @@ export function SiteFooter() {
               >
                 <XIcon className="size-[15px]" />
               </a>
-              <a
-                href={COFFEE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Buy me a coffee"
-                className="hover:text-foreground transition-colors"
-              >
-                <Coffee className="size-4" />
-              </a>
             </div>
+            <CoffeeLink className="mt-4" />
           </div>
 
           {/* Link columns */}
