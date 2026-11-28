@@ -317,6 +317,16 @@ export async function restorePlaylist(enrollmentId: string) {
   revalidatePath("/archived")
 }
 
+/** Hard delete: removes the enrollment and (via FK cascade) its progress and notes. */
+export async function deletePlaylist(enrollmentId: string) {
+  const userId = await requireUserId()
+  await db
+    .delete(schema.userPlaylists)
+    .where(and(eq(schema.userPlaylists.id, enrollmentId), eq(schema.userPlaylists.userId, userId)))
+  revalidatePath("/dashboard")
+  revalidatePath("/archived")
+}
+
 // ── Share (SHARE-01, SHARE-06) ──────────────────────────────────
 
 export type ShareState = { url?: string; error?: string }
