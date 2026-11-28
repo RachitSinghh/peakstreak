@@ -30,6 +30,10 @@ const nextAuth = NextAuth({
           Google({
             clientId: env().GOOGLE_CLIENT_ID,
             clientSecret: env().GOOGLE_CLIENT_SECRET,
+            // Without this, Google silently signs back in with whatever
+            // Google session is already active in the browser instead of
+            // showing the account chooser.
+            authorization: { params: { prompt: "select_account" } },
             // Links a Google sign-in to an existing email/password account
             // with the same address. Safe here because Google verifies
             // email ownership before issuing the profile.
