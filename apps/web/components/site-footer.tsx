@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { Coffee } from "lucide-react"
 
 import { Wordmark } from "@/components/wordmark"
 
@@ -22,6 +23,7 @@ function XIcon(props: React.SVGProps<SVGSVGElement>) {
 
 const GITHUB_URL = "https://github.com/RachitSinghh"
 const X_URL = "https://x.com/rachiitfr"
+const COFFEE_URL = "https://buymeacoffee.com/rachitsingz"
 
 const LINK_COLUMNS = [
   {
@@ -73,6 +75,15 @@ export function SiteFooter() {
                 className="hover:text-foreground transition-colors"
               >
                 <XIcon className="size-[15px]" />
+              </a>
+              <a
+                href={COFFEE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Buy me a coffee"
+                className="hover:text-foreground transition-colors"
+              >
+                <Coffee className="size-4" />
               </a>
             </div>
           </div>
