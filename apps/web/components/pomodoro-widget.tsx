@@ -28,12 +28,7 @@ import {
 
 import { Confetti } from "@/components/confetti"
 import { DEFAULT_SETTINGS, PomodoroSettings, usePomodoro } from "@/hooks/use-pomodoro"
-
-function mmss(seconds: number): string {
-  const m = Math.floor(seconds / 60)
-  const s = seconds % 60
-  return `${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`
-}
+import { formatClock } from "@/lib/time"
 
 // PS-26: rotating break nudges, cycled while a break is on the widget.
 const BREAK_QUOTES = [
@@ -130,7 +125,9 @@ export function PomodoroWidget() {
         ) : null}
 
         <div className="flex items-baseline justify-center">
-          <span className="font-mono text-5xl font-bold tabular-nums">{mmss(p.remaining)}</span>
+          <span className="font-mono text-5xl font-bold tabular-nums">
+            {formatClock(p.remaining, { padMinutes: true })}
+          </span>
         </div>
 
         {onBreak ? (

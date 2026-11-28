@@ -28,6 +28,7 @@ import { usePomodoro } from "@/hooks/use-pomodoro"
 import { formatDuration } from "@/lib/pace"
 import { cyclesForTask } from "@/lib/pomodoro"
 import { setStudying } from "@/lib/study-signal"
+import { formatClock } from "@/lib/time"
 
 /* ── YouTube IFrame Player API (official embed only, per ToS) ── */
 
@@ -86,14 +87,6 @@ const HEARTBEAT_INTERVAL_S = 20
 
 // Start a few seconds before where they left off, for context on resume.
 const RESUME_REWIND_S = 3
-
-function clockLabel(totalSeconds: number): string {
-  const s = Math.max(0, Math.floor(totalSeconds))
-  const h = Math.floor(s / 3600)
-  const m = Math.floor((s % 3600) / 60)
-  const mm = h > 0 ? String(m).padStart(2, "0") : String(m)
-  return `${h > 0 ? `${h}:` : ""}${mm}:${String(s % 60).padStart(2, "0")}`
-}
 
 export function WatchView({
   enrollmentId,
@@ -298,7 +291,7 @@ export function WatchView({
         })
 
         if (startAtSeconds > 0) {
-          toast(`Resumed where you left off · ${clockLabel(startAtSeconds)}`, {
+          toast(`Resumed where you left off · ${formatClock(startAtSeconds)}`, {
             description: "Skip back to the start any time.",
           })
         }
@@ -545,7 +538,7 @@ export function WatchView({
                     <Button onClick={openOnYouTube}>
                       <ExternalLink className="size-4" />
                       {startAtSeconds > 0
-                        ? `Resume on YouTube · ${clockLabel(startAtSeconds)}`
+                        ? `Resume on YouTube · ${formatClock(startAtSeconds)}`
                         : "Watch on YouTube"}
                     </Button>
                   </>
@@ -555,7 +548,7 @@ export function WatchView({
                     <p className="text-lg font-semibold text-white">
                       Watching on YouTube · tracking your time
                     </p>
-                    <p className="font-mono text-3xl text-white">{clockLabel(popupElapsed)}</p>
+                    <p className="font-mono text-3xl text-white">{formatClock(popupElapsed)}</p>
                     <Button variant="outline" onClick={endPopupSession}>
                       I&apos;m done watching
                     </Button>

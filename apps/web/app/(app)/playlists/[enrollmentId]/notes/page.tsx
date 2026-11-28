@@ -7,16 +7,9 @@ import { requireUserId } from "@/lib/auth"
 import { requireEnrollment } from "@/lib/dashboard"
 import { getPlaylistNotes } from "@/lib/notes"
 import { linkify } from "@/lib/linkify"
+import { formatClock } from "@/lib/time"
 
 export const metadata: Metadata = { title: "All notes" }
-
-function clockLabel(totalSeconds: number): string {
-  const s = Math.max(0, Math.floor(totalSeconds))
-  const h = Math.floor(s / 3600)
-  const m = Math.floor((s % 3600) / 60)
-  const mm = h > 0 ? String(m).padStart(2, "0") : String(m)
-  return `${h > 0 ? `${h}:` : ""}${mm}:${String(s % 60).padStart(2, "0")}`
-}
 
 export default async function PlaylistNotesPage({
   params,
@@ -69,7 +62,7 @@ export default async function PlaylistNotesPage({
                   <li key={entry.id} className="flex items-start gap-3">
                     {entry.timestampSeconds != null ? (
                       <span className="text-muted-foreground border-border bg-secondary/60 mt-0.5 inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 font-mono text-xs">
-                        {clockLabel(entry.timestampSeconds)}
+                        {formatClock(entry.timestampSeconds)}
                       </span>
                     ) : (
                       <span className="text-muted-foreground/50 mt-0.5 shrink-0 font-mono text-xs">
