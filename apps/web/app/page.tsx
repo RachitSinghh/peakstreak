@@ -14,8 +14,15 @@ import { Faq } from "@/components/landing/faq"
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"
 
-// SoftwareApplication + Organization structured data for rich results. Kept in
-// sync with the metadata in app/layout.tsx.
+const ORG_ID = `${APP_URL}/#organization`
+const WEBSITE_ID = `${APP_URL}/#website`
+const WEBPAGE_ID = `${APP_URL}/#webpage`
+
+// SoftwareApplication + Organization + WebSite/WebPage structured data for
+// rich results. Kept in sync with the metadata in app/layout.tsx.
+// SEO-09: applicationCategory was EducationalApplication — wrong, this is a
+// progress tracker, not educational content. WebSite/WebPage are new; they
+// tie the graph together via @id and are what sitelinks-searchbox needs.
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -23,7 +30,7 @@ const jsonLd = {
       "@type": "SoftwareApplication",
       name: "PeakStreak",
       url: APP_URL,
-      applicationCategory: "EducationalApplication",
+      applicationCategory: "UtilityApplication",
       operatingSystem: "Web",
       description:
         "Paste a YouTube playlist. See exactly how long it takes. Actually finish it — with a real finish date, a daily streak, and a nudge the moment you slip.",
@@ -31,8 +38,23 @@ const jsonLd = {
     },
     {
       "@type": "Organization",
+      "@id": ORG_ID,
       name: "PeakStreak",
       url: APP_URL,
+    },
+    {
+      "@type": "WebSite",
+      "@id": WEBSITE_ID,
+      url: APP_URL,
+      name: "PeakStreak",
+      publisher: { "@id": ORG_ID },
+    },
+    {
+      "@type": "WebPage",
+      "@id": WEBPAGE_ID,
+      url: APP_URL,
+      name: "PeakStreak — actually finish the playlists you save",
+      isPartOf: { "@id": WEBSITE_ID },
     },
   ],
 }

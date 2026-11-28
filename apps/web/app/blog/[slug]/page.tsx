@@ -6,9 +6,15 @@ import { ArrowLeft, ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/landing/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Markdown } from "@/components/blog/markdown"
-import { getAllPosts, getPost } from "@/lib/blog"
+import { extractFaq, getAllPosts, getPost } from "@/lib/blog"
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"
+
+// SEO-13: the real person behind the project (footer GitHub/X links), used
+// as the schema author instead of the bare Organization.
+const AUTHOR_NAME = "Rachit Singh"
+const AUTHOR_GITHUB = "https://github.com/RachitSinghh"
+const AUTHOR_X = "https://x.com/rachiitfr"
 
 export const revalidate = 3600
 
@@ -51,6 +57,7 @@ export default async function BlogPostPage({
   // field being read — never render "undefined", AI engines and raters both
   // weight an undated article as stale regardless of actual content quality.
   const publishedAt = post.publishedAt ?? post.updatedAt
+  const faqs = extractFaq(post.content)
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -60,10 +67,26 @@ export default async function BlogPostPage({
     url: `${APP_URL}/blog/${post.slug}`,
     datePublished: publishedAt.toISOString(),
     dateModified: post.updatedAt.toISOString(),
-    author: { "@type": "Organization", name: "PeakStreak" },
+    author: { "@type": "Person", name: AUTHOR_NAME, sameAs: [AUTHOR_GITHUB, AUTHOR_X] },
     publisher: { "@type": "Organization", name: "PeakStreak" },
     mainEntityOfPage: `${APP_URL}/blog/${post.slug}`,
   }
+
+  // SEO-09: every published post's FAQ section follows a consistent
+  // pattern (see lib/blog.ts extractFaq) — mark it up for AI citation.
+  // No Google SERP benefit expected (FAQ rich results retired May 2026).
+  const faqJsonLd =
+    faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
+        }
+      : null
 
   return (
     <div className="min-h-svh overflow-x-clip">
@@ -71,6 +94,12 @@ export default async function BlogPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
       <SiteHeader />
 
       <main className="mx-auto max-w-2xl px-4 pt-28 pb-24 sm:pt-36">
@@ -108,6 +137,18 @@ export default async function BlogPostPage({
             </h1>
             <p className="text-muted-foreground mt-4 text-base leading-7 text-balance">
               {description}
+            </p>
+            <p className="text-muted-foreground mt-4 text-xs">
+              Written by{" "}
+              <a
+                href={AUTHOR_GITHUB}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-foreground underline underline-offset-2"
+              >
+                {AUTHOR_NAME}
+              </a>
+              , builder of PeakStreak.
             </p>
           </header>
 

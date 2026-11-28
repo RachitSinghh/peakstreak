@@ -41,9 +41,25 @@ const FAQS = [
   },
 ] as const
 
+// SEO-09: same source of truth as the visible accordion, so the schema can
+// never drift from what's actually on the page.
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+}
+
 export function Faq() {
   return (
     <Reveal as="section" className="mx-auto max-w-2xl px-4 pb-20 sm:pb-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <h2 className="ps-reveal text-center text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
         Questions people ask before pasting a link
       </h2>

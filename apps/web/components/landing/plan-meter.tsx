@@ -1,11 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Flag } from "lucide-react"
-
-gsap.registerPlugin(ScrollTrigger)
 
 // Illustrative, internally consistent demo numbers:
 // 1127 min of runtime at 30 min/day ≈ 38 days → from Jul 5, done Aug 12.
@@ -40,67 +36,79 @@ export function PlanMeter() {
       if (daysRef.current) daysRef.current.textContent = String(DAYS)
     }
 
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia()
+    // SEO-12: gsap + ScrollTrigger loaded on demand instead of a static
+    // top-level import, so their bytes aren't part of the homepage's initial
+    // JS bundle — the card's markup still renders via SSR either way.
+    let ctx: { revert: () => void } | undefined
+    let cancelled = false
 
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(".pm-card", { opacity: 1, y: 0 })
-        gsap.set(".pm-fill", { scaleX: 1 })
-        gsap.set(".pm-tick", { opacity: 1 })
-        gsap.set(".pm-flag", { opacity: 1, scale: 1 })
-        gsap.set(".pm-open", { opacity: 0 })
-        setFinal()
-      })
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+      ([{ default: gsap }, { ScrollTrigger }]) => {
+        if (cancelled) return
+        gsap.registerPlugin(ScrollTrigger)
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const counters = { videos: 0, runtime: 0, days: 0 }
-        const tl = gsap.timeline({
-          defaults: { ease: "power3.out" },
-          scrollTrigger: { trigger: ".pm-card", start: "top 88%", once: true },
-        })
+        ctx = gsap.context(() => {
+          const mm = gsap.matchMedia()
 
-        tl.from(".pm-card", { opacity: 0, y: 28, duration: 0.7 })
-          .from(".pm-head", { opacity: 0, y: 10, duration: 0.5 }, "-=0.4")
-          // meter grows to a hard finish edge, open-ended chevrons fade out
-          .to(".pm-open", { opacity: 0, duration: 0.5 }, "<0.1")
-          .to(
-            ".pm-fill",
-            { scaleX: 1, duration: 1.1, ease: "power2.inOut" },
-            "<"
-          )
-          .from(
-            ".pm-tick",
-            { opacity: 0, scaleY: 0.4, stagger: 0.02, duration: 0.4 },
-            "<0.15"
-          )
-          .to(
-            counters,
-            {
-              videos: VIDEOS,
-              runtime: RUNTIME_MIN,
-              days: DAYS,
-              duration: 1.1,
-              ease: "power2.out",
-              onUpdate: () => {
-                if (videosRef.current)
-                  videosRef.current.textContent = String(Math.round(counters.videos))
-                if (runtimeRef.current)
-                  runtimeRef.current.textContent = fmtRuntime(counters.runtime)
-                if (daysRef.current)
-                  daysRef.current.textContent = String(Math.round(counters.days))
-              },
-            },
-            "<"
-          )
-          .from(
-            ".pm-flag",
-            { opacity: 0, scale: 0.4, y: 6, duration: 0.5, ease: "back.out(2.2)" },
-            "-=0.35"
-          )
-      })
-    }, root)
+          mm.add("(prefers-reduced-motion: reduce)", () => {
+            gsap.set(".pm-card", { opacity: 1, y: 0 })
+            gsap.set(".pm-fill", { scaleX: 1 })
+            gsap.set(".pm-tick", { opacity: 1 })
+            gsap.set(".pm-flag", { opacity: 1, scale: 1 })
+            gsap.set(".pm-open", { opacity: 0 })
+            setFinal()
+          })
 
-    return () => ctx.revert()
+          mm.add("(prefers-reduced-motion: no-preference)", () => {
+            const counters = { videos: 0, runtime: 0, days: 0 }
+            const tl = gsap.timeline({
+              defaults: { ease: "power3.out" },
+              scrollTrigger: { trigger: ".pm-card", start: "top 88%", once: true },
+            })
+
+            tl.from(".pm-card", { opacity: 0, y: 28, duration: 0.7 })
+              .from(".pm-head", { opacity: 0, y: 10, duration: 0.5 }, "-=0.4")
+              // meter grows to a hard finish edge, open-ended chevrons fade out
+              .to(".pm-open", { opacity: 0, duration: 0.5 }, "<0.1")
+              .to(".pm-fill", { scaleX: 1, duration: 1.1, ease: "power2.inOut" }, "<")
+              .from(
+                ".pm-tick",
+                { opacity: 0, scaleY: 0.4, stagger: 0.02, duration: 0.4 },
+                "<0.15"
+              )
+              .to(
+                counters,
+                {
+                  videos: VIDEOS,
+                  runtime: RUNTIME_MIN,
+                  days: DAYS,
+                  duration: 1.1,
+                  ease: "power2.out",
+                  onUpdate: () => {
+                    if (videosRef.current)
+                      videosRef.current.textContent = String(Math.round(counters.videos))
+                    if (runtimeRef.current)
+                      runtimeRef.current.textContent = fmtRuntime(counters.runtime)
+                    if (daysRef.current)
+                      daysRef.current.textContent = String(Math.round(counters.days))
+                  },
+                },
+                "<"
+              )
+              .from(
+                ".pm-flag",
+                { opacity: 0, scale: 0.4, y: 6, duration: 0.5, ease: "back.out(2.2)" },
+                "-=0.35"
+              )
+          })
+        }, root)
+      }
+    )
+
+    return () => {
+      cancelled = true
+      ctx?.revert()
+    }
   }, [])
 
   return (
