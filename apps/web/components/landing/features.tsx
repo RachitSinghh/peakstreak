@@ -28,7 +28,10 @@ const PHASES = [
 export function Features() {
   return (
     <Reveal as="section" className="mx-auto max-w-5xl px-4 pb-20 sm:pb-28">
-      <h2 className="ps-reveal mx-auto max-w-2xl text-center text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+      {/* No ps-reveal here: this heading sits inside the initial mobile viewport and was
+          measured as the LCP element — gating it on hydration + IntersectionObserver added
+          ~2.2s to LCP. The cards below stay on the scroll-reveal since they're further down. */}
+      <h2 className="mx-auto max-w-2xl text-center text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
         A finite plan, start to finish.
       </h2>
 

@@ -32,6 +32,13 @@ const LINK_COLUMNS = [
       { label: "Feedback", href: "/feedback" },
     ],
   },
+  {
+    heading: "Legal",
+    links: [
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms", href: "/terms" },
+    ],
+  },
 ]
 
 export function SiteFooter() {

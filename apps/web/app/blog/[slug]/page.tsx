@@ -47,6 +47,10 @@ export default async function BlogPostPage({
   if (!post) notFound()
 
   const { title, description, status, intent } = post.frontmatter
+  // Fall back to updatedAt for datePublished on older rows that predate this
+  // field being read — never render "undefined", AI engines and raters both
+  // weight an undated article as stale regardless of actual content quality.
+  const publishedAt = post.publishedAt ?? post.updatedAt
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -54,6 +58,8 @@ export default async function BlogPostPage({
     headline: title,
     description,
     url: `${APP_URL}/blog/${post.slug}`,
+    datePublished: publishedAt.toISOString(),
+    dateModified: post.updatedAt.toISOString(),
     author: { "@type": "Organization", name: "PeakStreak" },
     publisher: { "@type": "Organization", name: "PeakStreak" },
     mainEntityOfPage: `${APP_URL}/blog/${post.slug}`,
@@ -80,6 +86,14 @@ export default async function BlogPostPage({
           <header className="mb-10">
             <div className="text-muted-foreground mb-4 flex items-center gap-2 font-mono text-[11px] tracking-wide">
               <span className="text-primary uppercase">{intent}</span>
+              <span aria-hidden>·</span>
+              <time dateTime={publishedAt.toISOString()}>
+                {publishedAt.toLocaleDateString("en-US", {
+                  month: "long",
+                  day: "numeric",
+                  year: "numeric",
+                })}
+              </time>
               <span aria-hidden>·</span>
               <span>{post.readingMinutes} min read</span>
               {status === "draft" && (

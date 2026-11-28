@@ -10,6 +10,7 @@ import { Features } from "@/components/landing/features"
 import { StreakBand } from "@/components/landing/streak-band"
 import { TaglineReveal } from "@/components/landing/tagline-reveal"
 import { Testimonials } from "@/components/landing/testimonials"
+import { Faq } from "@/components/landing/faq"
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"
 
@@ -53,6 +54,7 @@ export default function LandingPage() {
         <StreakBand />
         <TaglineReveal />
         <Testimonials />
+        <Faq />
 
         {/* closing CTA */}
         <section className="mx-auto max-w-5xl px-4 pt-20 pb-28 text-center sm:pt-28">

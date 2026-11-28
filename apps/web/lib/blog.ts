@@ -22,6 +22,8 @@ export type BlogPost = {
   frontmatter: BlogFrontmatter
   content: string
   readingMinutes: number
+  publishedAt: Date | null
+  updatedAt: Date
 }
 
 export type BlogPostRow = typeof schema.blogPosts.$inferSelect
@@ -47,6 +49,8 @@ export function rowToBlogPost(row: BlogPostRow): BlogPost {
     },
     content: row.content,
     readingMinutes: estimateReadingMinutes(row.content),
+    publishedAt: row.publishedAt,
+    updatedAt: row.updatedAt,
   }
 }
 
