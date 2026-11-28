@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { Wordmark } from "@/components/wordmark"
+import { CoffeeLink } from "@/components/coffee-link"
 
 // Brand logos as inline SVGs — lucide-react dropped its brand/social icons, so
 // GitHub and X are hand-embedded here rather than imported.
@@ -75,6 +76,7 @@ export function SiteFooter() {
                 <XIcon className="size-[15px]" />
               </a>
             </div>
+            <CoffeeLink className="mt-4" />
           </div>
 
           {/* Link columns */}
