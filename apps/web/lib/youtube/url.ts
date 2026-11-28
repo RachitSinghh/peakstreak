@@ -20,6 +20,21 @@ export function isLikelyPlaylistId(value: string): boolean {
   )
 }
 
+const ALLOWED_HOSTS = ["youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be"]
+
+// Tolerates a missing protocol ("youtube.com/playlist?list=…"); null if
+// unparseable or on a host that isn't YouTube.
+function parseYouTubeUrl(input: string): URL | null {
+  let url: URL
+  try {
+    url = new URL(input.includes("://") ? input : `https://${input}`)
+  } catch {
+    return null
+  }
+  const host = url.hostname.toLowerCase().replace(/^www\./, "")
+  return ALLOWED_HOSTS.includes(host) ? url : null
+}
+
 /**
  * Extracts a YouTube playlist ID from a URL or bare ID.
  * Returns null when the input can't be a playlist reference.
@@ -33,17 +48,8 @@ export function parsePlaylistInput(raw: string): string | null {
     return isLikelyPlaylistId(input) ? input : null
   }
 
-  let url: URL
-  try {
-    // Tolerate missing protocol ("youtube.com/playlist?list=…")
-    url = new URL(input.includes("://") ? input : `https://${input}`)
-  } catch {
-    return null
-  }
-
-  const host = url.hostname.toLowerCase().replace(/^www\./, "")
-  const allowedHosts = ["youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be"]
-  if (!allowedHosts.includes(host)) return null
+  const url = parseYouTubeUrl(input)
+  if (!url) return null
 
   const list = url.searchParams.get("list")
   if (!list || !PLAYLIST_ID_RE.test(list)) return null
@@ -65,16 +71,8 @@ export function parseVideoInput(raw: string): string | null {
     return VIDEO_ID_RE.test(input) ? input : null
   }
 
-  let url: URL
-  try {
-    url = new URL(input.includes("://") ? input : `https://${input}`)
-  } catch {
-    return null
-  }
-
-  const host = url.hostname.toLowerCase().replace(/^www\./, "")
-  const allowedHosts = ["youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be"]
-  if (!allowedHosts.includes(host)) return null
+  const url = parseYouTubeUrl(input)
+  if (!url) return null
 
   // youtu.be/<id>, /shorts/<id>, /embed/<id>, /live/<id> put the id in the path;
   // watch URLs put it in ?v=.

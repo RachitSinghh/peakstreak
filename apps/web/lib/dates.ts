@@ -66,6 +66,29 @@ export function weekStart(dateStr: string): string {
   return addDays(dateStr, 1 - isoDayOfWeek(dateStr))
 }
 
+/** Formats a YYYY-MM-DD date string for display, e.g. "Jan 5" or "Jan 5, 2026". */
+export function formatDateLabel(
+  dateStr: string,
+  { year = false, long = false }: { year?: boolean; long?: boolean } = {},
+): string {
+  const [y, m, d] = dateStr.split("-").map(Number)
+  return new Date(Date.UTC(y!, m! - 1, d!)).toLocaleDateString("en-US", {
+    month: long ? "long" : "short",
+    day: "numeric",
+    ...(year ? { year: "numeric" as const } : {}),
+    timeZone: "UTC",
+  })
+}
+
+/** Today's date string in the browser's local timezone (client-only). */
+export function localToday(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date())
+}
+
 export function isValidDateString(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
   return fromUtcMs(toUtcMs(value)) === value

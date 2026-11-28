@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@workspace/ui/components/card"
 
+import { DailyBarChart, Stat } from "@/components/admin/stat"
 import { getAdminOverview } from "@/lib/admin"
 
 export const metadata: Metadata = { title: "Analytics · Admin", robots: { index: false } }
@@ -12,7 +13,6 @@ export const dynamic = "force-dynamic"
 export default async function AdminAnalyticsPage() {
   const stats = await getAdminOverview()
 
-  const peakDay = Math.max(1, ...stats.dailySignups.map((d) => d.n))
   const signedUp = stats.funnel[0]?.total ?? 0
 
   return (
@@ -44,23 +44,7 @@ export default async function AdminAnalyticsPage() {
           <CardTitle className="text-base">Signups, last 14 days</CardTitle>
         </CardHeader>
         <CardContent>
-          {stats.dailySignups.length === 0 ? (
-            <p className="text-muted-foreground text-sm">No signups yet.</p>
-          ) : (
-            <div className="flex items-end gap-1.5" style={{ height: 96 }}>
-              {stats.dailySignups.map((d) => (
-                <div key={d.day} className="flex flex-1 flex-col items-center gap-1">
-                  <span className="text-muted-foreground text-[10px]">{d.n || ""}</span>
-                  <div
-                    className="bg-primary/70 w-full rounded-sm"
-                    style={{ height: `${(d.n / peakDay) * 72}px`, minHeight: d.n ? 3 : 0 }}
-                    title={`${d.day}: ${d.n}`}
-                  />
-                  <span className="text-muted-foreground text-[10px]">{d.day.slice(5)}</span>
-                </div>
-              ))}
-            </div>
-          )}
+          <DailyBarChart data={stats.dailySignups} emptyLabel="No signups yet." />
         </CardContent>
       </Card>
 
@@ -125,16 +109,5 @@ function FunnelStep({
         <span>{days[days.length - 1]?.day.slice(5)}</span>
       </div>
     </div>
-  )
-}
-
-function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <Card>
-      <CardContent className="pt-6">
-        <p className="text-2xl font-semibold tabular-nums">{value}</p>
-        <p className="text-muted-foreground text-sm">{label}</p>
-      </CardContent>
-    </Card>
   )
 }

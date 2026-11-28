@@ -1,6 +1,7 @@
 import { count, eq, sql } from "drizzle-orm"
 
 import { db, schema } from "@/lib/db"
+import { LAST_14_DAYS } from "@/lib/admin-sql"
 
 export interface EmailHealth {
   totalSent: number
@@ -34,11 +35,7 @@ export async function getEmailHealth(): Promise<EmailHealth> {
     // Zero-filled daily send counts over the last 14 days.
     db.execute(sql`
       select to_char(d.day, 'YYYY-MM-DD') as day, count(e.id)::int as n
-      from generate_series(
-        date_trunc('day', now()) - interval '13 days',
-        date_trunc('day', now()),
-        interval '1 day'
-      ) as d(day)
+      from ${LAST_14_DAYS}
       left join ${schema.emailLog} e on date_trunc('day', e.sent_at) = d.day
       group by 1
       order by 1
