@@ -5,7 +5,17 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { ArrowLeft, Check, CheckCircle2, ExternalLink, ListPlus, ListVideo, Play } from "lucide-react"
+import {
+  ArrowLeft,
+  Check,
+  CheckCircle2,
+  ExternalLink,
+  ListPlus,
+  ListVideo,
+  Maximize2,
+  Minimize2,
+  Play,
+} from "lucide-react"
 import { toast } from "sonner"
 
 import { Button, buttonVariants } from "@workspace/ui/components/button"
@@ -116,6 +126,8 @@ export function WatchView({
   const [showCelebration, setShowCelebration] = useState(false)
   const [playlistDone, setPlaylistDone] = useState(false)
   const [busy, setBusy] = useState(false)
+  // Theatre mode: drop the sidebar so the player gets full width, no fullscreen needed.
+  const [theatreMode, setTheatreMode] = useState(false)
   const pomodoro = usePomodoro()
   // The incomplete task linked to this video: server-provided, or captured
   // from the add-POST response. Presence drives Add-to-tasks → Start-focus.
@@ -481,7 +493,7 @@ export function WatchView({
   )
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className={cn("grid gap-6", !theatreMode && "lg:grid-cols-[minmax(0,1fr)_340px]")}>
       <div className="flex min-w-0 flex-col gap-4">
         <div className="flex items-center gap-2">
           <Link
@@ -494,11 +506,18 @@ export function WatchView({
           <span className="text-muted-foreground text-sm">
             · {completedCount}/{videos.length}
           </span>
-          {isCustom && (
-            <span className="ml-auto">
-              <ShareButton playlistId={playlistId} />
-            </span>
-          )}
+          <span className="ml-auto flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setTheatreMode((v) => !v)}
+              aria-label={theatreMode ? "Exit theatre mode" : "Theatre mode"}
+              title={theatreMode ? "Exit theatre mode" : "Theatre mode — widen the player"}
+            >
+              {theatreMode ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
+            </Button>
+            {isCustom && <ShareButton playlistId={playlistId} />}
+          </span>
         </div>
 
         <div className="border-border relative aspect-video w-full overflow-hidden rounded-xl border bg-black">

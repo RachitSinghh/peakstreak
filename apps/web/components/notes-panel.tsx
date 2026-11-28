@@ -9,6 +9,8 @@ import { Button } from "@workspace/ui/components/button"
 import { Textarea } from "@workspace/ui/components/textarea"
 import { cn } from "@workspace/ui/lib/utils"
 
+import { linkify } from "@/lib/linkify"
+
 export interface NoteEntry {
   id: string
   timestampSeconds: number | null
@@ -263,7 +265,7 @@ export function NotesPanel({
                   )}
 
                   <p className="text-secondary-foreground min-w-0 flex-1 text-sm whitespace-pre-wrap">
-                    {entry.body}
+                    {linkify(entry.body)}
                   </p>
 
                   {pendingDeleteId === entry.id ? (

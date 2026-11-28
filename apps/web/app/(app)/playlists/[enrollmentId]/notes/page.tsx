@@ -6,6 +6,7 @@ import { ArrowLeft, NotebookPen } from "lucide-react"
 import { requireUserId } from "@/lib/auth"
 import { requireEnrollment } from "@/lib/dashboard"
 import { getPlaylistNotes } from "@/lib/notes"
+import { linkify } from "@/lib/linkify"
 
 export const metadata: Metadata = { title: "All notes" }
 
@@ -76,7 +77,7 @@ export default async function PlaylistNotesPage({
                       </span>
                     )}
                     <p className="text-secondary-foreground min-w-0 flex-1 text-sm whitespace-pre-wrap">
-                      {entry.body}
+                      {linkify(entry.body)}
                     </p>
                   </li>
                 ))}
