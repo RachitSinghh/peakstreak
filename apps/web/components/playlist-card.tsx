@@ -2,11 +2,28 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { Archive, ArchiveRestore, CalendarDays, ListPlus, MoreVertical, Play, Share2 } from "lucide-react"
+import {
+  Archive,
+  ArchiveRestore,
+  CalendarDays,
+  ListPlus,
+  MoreVertical,
+  Play,
+  Share2,
+  Trash2,
+} from "lucide-react"
 import { useState, useTransition } from "react"
 import { motion, useReducedMotion } from "motion/react"
 
 import { Button } from "@workspace/ui/components/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@workspace/ui/components/dialog"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,7 +32,7 @@ import {
 } from "@workspace/ui/components/dropdown-menu"
 import { cn } from "@workspace/ui/lib/utils"
 
-import { archivePlaylist, restorePlaylist } from "@/app/(app)/playlists/actions"
+import { archivePlaylist, deletePlaylist, restorePlaylist } from "@/app/(app)/playlists/actions"
 import { ShareDialog } from "@/components/share-button"
 import { formatDuration } from "@/lib/pace"
 
@@ -53,6 +70,7 @@ function prettyDate(dateStr: string): string {
 export function PlaylistCard(props: PlaylistCardProps) {
   const [pending, startTransition] = useTransition()
   const [shareOpen, setShareOpen] = useState(false)
+  const [deleteOpen, setDeleteOpen] = useState(false)
   const reduce = useReducedMotion()
   const pct = props.videoCount > 0 ? (props.completedCount / props.videoCount) * 100 : 0
   const delay = reduce ? 0 : Math.min(props.index ?? 0, 8) * 0.05
@@ -129,6 +147,13 @@ export function PlaylistCard(props: PlaylistCardProps) {
               <DropdownMenuItem render={<Link href={`/playlists/${props.id}/notes`} />}>
                 All notes
               </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => setDeleteOpen(true)}
+                className="text-destructive"
+              >
+                <Trash2 className="size-4" />
+                Delete
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
           {props.isCustom && (
@@ -138,6 +163,32 @@ export function PlaylistCard(props: PlaylistCardProps) {
               onOpenChange={setShareOpen}
             />
           )}
+          <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
+            <DialogContent className="sm:max-w-sm">
+              <DialogHeader>
+                <DialogTitle>Delete this playlist?</DialogTitle>
+                <DialogDescription>
+                  This removes &quot;{props.title}&quot; and all its progress and notes. This
+                  can&apos;t be undone.
+                </DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <Button variant="outline" onClick={() => setDeleteOpen(false)}>
+                  Cancel
+                </Button>
+                <Button
+                  variant="destructive"
+                  disabled={pending}
+                  onClick={() => {
+                    startTransition(() => deletePlaylist(props.id))
+                    setDeleteOpen(false)
+                  }}
+                >
+                  Delete
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
         </div>
 
         <div>
