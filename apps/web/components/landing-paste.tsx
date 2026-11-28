@@ -13,6 +13,7 @@ import {
   AccordionTrigger,
 } from "@workspace/ui/components/accordion"
 
+import { formatDateLabel, localToday } from "@/lib/dates"
 import { estimateDays, finishDate, formatDuration } from "@/lib/pace"
 
 interface Teaser {
@@ -42,22 +43,6 @@ function formatVerbose(totalSeconds: number): string {
   return parts.length ? parts.join(", ") : "0 seconds"
 }
 
-function localToday(): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date())
-}
-
-function prettyDate(dateStr: string): string {
-  const [y, m, d] = dateStr.split("-").map(Number)
-  return new Date(Date.UTC(y!, m! - 1, d!)).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  })
-}
 
 /**
  * PS-13: the anonymous above-the-fold hook. Paste → real estimate with
@@ -144,7 +129,7 @@ export function LandingPaste() {
                 <CalendarDays className="size-3.5" /> At 30 min/day
               </div>
               <div className="mt-0.5 font-mono text-lg font-semibold">
-                {prettyDate(finishDate(localToday(), days))}
+                {formatDateLabel(finishDate(localToday(), days), { long: true })}
               </div>
             </div>
           </div>

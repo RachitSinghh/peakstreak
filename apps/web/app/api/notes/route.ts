@@ -29,7 +29,7 @@ export async function GET(request: Request) {
     .orderBy(asc(schema.noteEntries.createdAt))
 
   const entries = (rows as NoteEntry[]).sort(compareEntries)
-  return Response.json({ entries: entries.map(serialize) })
+  return Response.json({ entries })
 }
 
 const postSchema = z.object({
@@ -70,7 +70,7 @@ export async function POST(request: Request) {
     })
 
   track("note_created", { userId, properties: { videoId, enrollmentId } })
-  return Response.json({ entry: serialize(entry as NoteEntry) }, { status: 201 })
+  return Response.json({ entry: entry as NoteEntry }, { status: 201 })
 }
 
 const deleteSchema = z.object({ id: z.string().uuid() })
@@ -91,13 +91,4 @@ export async function DELETE(request: Request) {
 
   if (deleted.length === 0) return Response.json({ error: "not_found" }, { status: 404 })
   return Response.json({ deleted: true })
-}
-
-function serialize(entry: NoteEntry) {
-  return {
-    id: entry.id,
-    timestampSeconds: entry.timestampSeconds,
-    body: entry.body,
-    createdAt: entry.createdAt instanceof Date ? entry.createdAt.toISOString() : entry.createdAt,
-  }
 }
