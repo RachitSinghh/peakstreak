@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import gsap from "gsap"
 
 const GLOW = 672 // px — the follow glow's box size (matches h/w below)
 
@@ -22,48 +21,59 @@ export function Ambient() {
     // the hero section is the ambient layer's parent — track the pointer over it
     const surface = container.parentElement ?? container
 
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia()
+    // SEO-12: gsap loaded on demand instead of a static top-level import, so
+    // its bytes aren't part of the homepage's initial JS bundle.
+    let ctx: { revert: () => void } | undefined
+    let cancelled = false
 
-      // resting position: horizontally centred, sitting just above the fold
-      const rest = () => {
-        const r = surface.getBoundingClientRect()
-        gsap.set(el, { x: r.width / 2 - GLOW / 2, y: -GLOW / 3 })
-      }
-      rest()
+    import("gsap").then(({ default: gsap }) => {
+      if (cancelled) return
+      ctx = gsap.context(() => {
+        const mm = gsap.matchMedia()
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // (The second glow's gentle drift is now a pure-CSS `.ps-drift`
-        // animation — no GSAP tick needed to keep it alive.)
-
-        // smooth trailing follow — the glow eases toward the pointer
-        const xTo = gsap.quickTo(el, "x", { duration: 0.9, ease: "power3.out" })
-        const yTo = gsap.quickTo(el, "y", { duration: 0.9, ease: "power3.out" })
-
-        const onMove = (e: PointerEvent) => {
+        // resting position: horizontally centred, sitting just above the fold
+        const rest = () => {
           const r = surface.getBoundingClientRect()
-          xTo(e.clientX - r.left - GLOW / 2)
-          yTo(e.clientY - r.top - GLOW / 2)
+          gsap.set(el, { x: r.width / 2 - GLOW / 2, y: -GLOW / 3 })
         }
-        const onLeave = () => {
-          const r = surface.getBoundingClientRect()
-          xTo(r.width / 2 - GLOW / 2)
-          yTo(-GLOW / 3)
-        }
+        rest()
 
-        surface.addEventListener("pointermove", onMove)
-        surface.addEventListener("pointerleave", onLeave)
-        return () => {
-          surface.removeEventListener("pointermove", onMove)
-          surface.removeEventListener("pointerleave", onLeave)
-        }
-      })
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+          // (The second glow's gentle drift is now a pure-CSS `.ps-drift`
+          // animation — no GSAP tick needed to keep it alive.)
 
-      // reduced motion: everything stays put
-      mm.add("(prefers-reduced-motion: reduce)", () => rest())
-    }, root)
+          // smooth trailing follow — the glow eases toward the pointer
+          const xTo = gsap.quickTo(el, "x", { duration: 0.9, ease: "power3.out" })
+          const yTo = gsap.quickTo(el, "y", { duration: 0.9, ease: "power3.out" })
 
-    return () => ctx.revert()
+          const onMove = (e: PointerEvent) => {
+            const r = surface.getBoundingClientRect()
+            xTo(e.clientX - r.left - GLOW / 2)
+            yTo(e.clientY - r.top - GLOW / 2)
+          }
+          const onLeave = () => {
+            const r = surface.getBoundingClientRect()
+            xTo(r.width / 2 - GLOW / 2)
+            yTo(-GLOW / 3)
+          }
+
+          surface.addEventListener("pointermove", onMove)
+          surface.addEventListener("pointerleave", onLeave)
+          return () => {
+            surface.removeEventListener("pointermove", onMove)
+            surface.removeEventListener("pointerleave", onLeave)
+          }
+        })
+
+        // reduced motion: everything stays put
+        mm.add("(prefers-reduced-motion: reduce)", () => rest())
+      }, root)
+    })
+
+    return () => {
+      cancelled = true
+      ctx?.revert()
+    }
   }, [])
 
   return (

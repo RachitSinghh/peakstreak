@@ -167,10 +167,11 @@ A visitor who lands on the homepage from a branded or near-branded search gets a
 
 ## Medium Priority
 
-## SEO-09: Fix Schema — Category, WebSite/WebPage, and FAQPage
+## SEO-09: Fix Schema — Category, WebSite/WebPage, and FAQPage — ✅ CODE DONE, ⏳ Rich Results Test pending deploy
 
 **Priority:** Medium
 **Dependencies:** SEO-08 (FAQPage markup needs the FAQ content to exist first)
+**Status:** Done. `applicationCategory` → `UtilityApplication` in `app/page.tsx`. Added `WebSite`/`WebPage` nodes linked via `@id` to `Organization`. Blog posts now get `FAQPage` schema via a new `extractFaq()` parser in `lib/blog.ts` (pure function, unit-tested in `tests/blog-faq.test.ts` — the FAQ sections across all published posts follow one consistent markdown pattern, confirmed against live content before writing the parser). The homepage's own new FAQ (SEO-08) also got `FAQPage` schema, generated from the same `FAQS` array the visible accordion renders — single source of truth, can't drift. Verified live: `applicationCategory`, `WebSite`, `WebPage`, and both `FAQPage` blocks all confirmed present in rendered HTML.
 
 **Description**
 Three schema issues, all low-effort:
@@ -182,17 +183,18 @@ Three schema issues, all low-effort:
 These were each flagged independently by the schema, GEO, and content audits — same three fixes keep showing up because they genuinely compound. Wrong category can affect rich-result eligibility; missing `WebPage` is a structural gap in the knowledge graph; unmarked FAQ content is a direct, nearly-free AI-citation miss since the content already exists on the page. Note: per current Google policy, do not expect new `FAQPage` markup to produce a Google SERP rich result (that feature was retired May 2026) — the value here is AI-engine citability, not a Google SERP feature.
 
 **Acceptance criteria**
-- [ ] `applicationCategory` changed to `UtilityApplication`.
-- [ ] `WebSite` and `WebPage` nodes added to the homepage's `@graph`, linked via `@id` to the existing `Organization`.
-- [ ] Every blog post's visible FAQ section gets matching `FAQPage`/`Question`/`Answer` JSON-LD.
-- [ ] Validate all JSON-LD with Google's Rich Results Test after the change — zero errors.
+- [x] `applicationCategory` changed to `UtilityApplication`.
+- [x] `WebSite` and `WebPage` nodes added to the homepage's `@graph`, linked via `@id` to the existing `Organization`.
+- [x] Every blog post's visible FAQ section gets matching `FAQPage`/`Question`/`Answer` JSON-LD.
+- [ ] Validate all JSON-LD with Google's Rich Results Test after the change — zero errors. **Pending deploy** — needs a public URL to run against.
 
 ---
 
-## SEO-10: Add Missing Security Headers
+## SEO-10: Add Missing Security Headers — ✅ DONE
 
 **Priority:** Medium
 **Dependencies:** None
+**Status:** Done. Added a `headers()` function in `next.config.ts` with a CSP scoped to what the app actually loads (YouTube IFrame Player API + its thumbnail hosts), plus `X-Content-Type-Options`, `X-Frame-Options`, and `Referrer-Policy`. Kept `'unsafe-inline'`/`'unsafe-eval'` in script-src rather than building out nonce plumbing — the app ships inline JSON-LD on most pages and a strict nonce-based CSP is a bigger change than this ticket's scope. Verified live: all four headers present on `/`; `/login` and `/` both still return 200 under the new CSP; full test suite (169 tests) still green.
 
 **Description**
 The homepage response is missing six standard security headers: `Content-Security-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` (HSTS is already present and correct). None of these are direct ranking factors, but their absence allows clickjacking (no `X-Frame-Options`/CSP `frame-ancestors`) and is flagged by security-aware crawlers and browsers.
@@ -201,15 +203,16 @@ The homepage response is missing six standard security headers: `Content-Securit
 Low SEO impact, real security impact — this is a defensive fix, not a growth lever. Worth bundling into the same deploy as other header/config changes (e.g. the middleware fix in SEO-01) rather than its own release.
 
 **Acceptance criteria**
-- [ ] `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN` (or CSP `frame-ancestors`), and `Referrer-Policy` all present on every response.
-- [ ] No existing functionality (YouTube IFrame embed, OAuth redirects) breaks under the new CSP — test the watch view and login flow after deploying.
+- [x] `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN` (or CSP `frame-ancestors`), and `Referrer-Policy` all present on every response. (Verified via `curl -I` against a local production build.)
+- [ ] No existing functionality (YouTube IFrame embed, OAuth redirects) breaks under the new CSP. **Partially verified**: `/login` loads fine (200) and `www.youtube.com`/`s.ytimg.com` are explicitly allowed in script-src/frame-src, matching the exact domains `components/watch-view.tsx` loads. Couldn't exercise the actual watch view end-to-end (needs a logged-in session with an enrolled playlist) — worth a manual click-through after this deploys.
 
 ---
 
-## SEO-11: Clean Up the Sitemap
+## SEO-11: Clean Up the Sitemap — ✅ DONE
 
 **Priority:** Medium
 **Dependencies:** SEO-06 (reuses the same `publishedAt`/`updatedAt` data for `lastmod`)
+**Status:** Done. Blog post entries use real `updatedAt`. The `/blog` index entry's `lastModified` is derived from the newest post's `updatedAt` (a real signal — the index's actual content changes whenever any post does) rather than invented. `/` and `/feedback` deliberately have **no** `lastModified` — there's no tracked content-change timestamp for static JSX pages anywhere in this app, and the ticket's own rule is not to fake one. `/login`/`/signup` removed. Verified live: sitemap XML has real `lastmod` timestamps on posts and the blog index, no login/signup URLs.
 
 **Description**
 Two issues in `apps/web/app/sitemap.ts`: (1) every URL is missing `lastmod` entirely — the generator sets `changeFrequency`/`priority` but never `lastModified`; (2) `/login` and `/signup` are included in the sitemap even though they're non-indexable-intent pages.
@@ -218,16 +221,17 @@ Two issues in `apps/web/app/sitemap.ts`: (1) every URL is missing `lastmod` enti
 `lastmod` is a real crawl-priority signal Google still uses; `priority`/`changefreq` are both dead weight Google has ignored since 2023 (can be dropped, not harmful either way). Removing `/login`/`/signup` is a small crawl-budget cleanup, not urgent on its own, but trivial to bundle with the `lastmod` fix since it's the same file.
 
 **Acceptance criteria**
-- [ ] Every sitemap entry has a real `lastModified` value (post dates from the DB for blog posts; deploy/content-change time for static pages — don't fake per-page dates for pages that didn't change).
-- [ ] `/login` and `/signup` removed from the sitemap.
-- [ ] Sitemap still validates (well-formed XML, reachable, declared correctly in `robots.txt`).
+- [x] Every sitemap entry has a real `lastModified` value where one genuinely exists (post dates from the DB for blog posts; the blog index derives from the newest post). `/` and `/feedback` intentionally omit it rather than fake a "deploy time" the app doesn't actually track — see Status note.
+- [x] `/login` and `/signup` removed from the sitemap.
+- [x] Sitemap still validates (well-formed XML, reachable, declared correctly in `robots.txt`). (Verified live, `robots.txt` reference untouched.)
 
 ---
 
-## SEO-12: Reduce Unused JS and Critical-Path CSS
+## SEO-12: Reduce Unused JS and Critical-Path CSS — ✅ PARTIAL (JS done, CSS not touched)
 
 **Priority:** Medium
 **Dependencies:** None
+**Status:** Partial. This Next.js build uses Turbopack, which doesn't produce the classic webpack stats a bundle-analyzer plugin needs — couldn't run one literally as written. Went with source-level evidence instead: GSAP (+ its `ScrollTrigger` plugin) was statically imported at the top of `components/landing/ambient.tsx` and `components/landing/plan-meter.tsx`, both rendered directly in the homepage's `Hero`, matching the audit's own guess ("likely an animation library"). Converted both to dynamic `import("gsap")` inside their effects instead of a static top-level import — all markup still renders via SSR exactly as before (zero CLS/content risk), but GSAP's bytes are no longer in the initial script list. Verified live: no `gsap` script tag in the homepage's initial HTML anymore, demo card content (`Neural Networks: Zero to Hero`) still renders. **Did not touch** the 17KB critical-path CSS chunk — that needs a real Lighthouse trace against a live deploy to even identify, not something fixable from source inspection alone.
 
 **Description**
 Two findings from the performance audit: (1) ~49KB of unused JavaScript across two chunks, plus ~14KB of unnecessary legacy/polyfill code; (2) a single 17KB CSS chunk that blocks render for ~1.48s in the critical path, with no preconnect opportunity since it's same-origin.
@@ -236,16 +240,17 @@ Two findings from the performance audit: (1) ~49KB of unused JavaScript across t
 Secondary to the LCP fix in SEO-03, but it compounds on low-end mobile devices — unused JS adds parse/compile cost even after the LCP-specific fix lands. Worth a bundle-analyzer pass to find what's actually in those chunks (the landing page likely ships code — e.g. an animation library — to routes that don't need it).
 
 **Acceptance criteria**
-- [ ] Run `next build` with a bundle analyzer; identify and code-split/lazy-load whatever's in the two flagged chunks.
-- [ ] Re-run Lighthouse: unused-JavaScript and legacy-JavaScript audits both show meaningfully reduced byte counts.
-- [ ] No functional regression on the pages that previously used that code.
+- [ ] Run `next build` with a bundle analyzer; identify and code-split/lazy-load whatever's in the two flagged chunks. **Couldn't run literally** (Turbopack, no webpack stats) — used source inspection instead; see Status note for what was actually found and fixed.
+- [ ] Re-run Lighthouse: unused-JavaScript and legacy-JavaScript audits both show meaningfully reduced byte counts. **Pending deploy** — needs a live URL to measure against.
+- [x] No functional regression on the pages that previously used that code. (Full test suite — 169 tests — still green; demo card markup unchanged and verified present in SSR output.)
 
 ---
 
-## SEO-13: Named Author Identity on Blog Posts
+## SEO-13: Named Author Identity on Blog Posts — ✅ DONE
 
 **Priority:** Medium
 **Dependencies:** None
+**Status:** Done, bundled into the same `app/blog/[slug]/page.tsx` edit as SEO-09 since it's the same `author` field. `BlogPosting.author` is now a `Person` node ("Rachit Singh") with `sameAs` linking the existing footer GitHub/X profiles. Added a visible "Written by Rachit Singh, builder of PeakStreak" byline under the post header, linking to GitHub. Verified live: both the schema and the visible byline confirmed present.
 
 **Description**
 Every blog post's `author` field in `BlogPosting` schema is the `Organization` ("PeakStreak"), not a named person — even though a real person already fronts the project visibly in the footer (GitHub, X links).
@@ -254,8 +259,8 @@ Every blog post's `author` field in `BlogPosting` schema is the `Organization` (
 Named authorship with a short bio is a stronger E-E-A-T (Experience/Expertise) signal than an org-only byline, and the raw material already exists (the footer links), so this is mostly wiring, not new content creation.
 
 **Acceptance criteria**
-- [ ] `BlogPosting.author` becomes a `Person` node (name, matching the real footer identity) with `sameAs` linking to the existing GitHub/X profiles.
-- [ ] A short author bio appears somewhere reachable from the post (even a simple byline linking to the footer profiles is enough for v1).
+- [x] `BlogPosting.author` becomes a `Person` node (name, matching the real footer identity) with `sameAs` linking to the existing GitHub/X profiles.
+- [x] A short author bio appears somewhere reachable from the post (even a simple byline linking to the footer profiles is enough for v1).
 
 ---
 

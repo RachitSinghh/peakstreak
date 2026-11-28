@@ -33,6 +33,37 @@ export function estimateReadingMinutes(text: string): number {
   return Math.max(1, Math.round(words / 220))
 }
 
+// Strips the markdown syntax posts use inside FAQ answers (bold, links) down
+// to plain text, since schema.org Answer.text should be plain text.
+function stripMarkdown(text: string): string {
+  return text
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim()
+}
+
+// SEO-09: posts write their FAQ as a consistent "## Frequently asked
+// questions" section followed by blank-line-separated "**Question?**\nAnswer"
+// blocks (confirmed against every published post). Parses that structure
+// directly rather than requiring a separate structured-FAQ field.
+export function extractFaq(markdown: string): { question: string; answer: string }[] {
+  const heading = markdown.match(/^##\s*frequently asked questions\s*$/im)
+  if (!heading) return []
+
+  const afterHeading = markdown.slice(markdown.indexOf(heading[0]) + heading[0].length)
+  const sectionEnd = afterHeading.search(/\n##\s|\n---\s*(\n|$)/)
+  const section = sectionEnd === -1 ? afterHeading : afterHeading.slice(0, sectionEnd)
+
+  return section
+    .split(/\n{2,}/)
+    .map((block) => block.trim())
+    .filter(Boolean)
+    .map((block) => block.match(/^\*\*(.+?)\*\*\s*\n([\s\S]+)$/))
+    .filter((m): m is RegExpMatchArray => m !== null)
+    .map((m) => ({ question: stripMarkdown(m[1]!), answer: stripMarkdown(m[2]!) }))
+}
+
 // Pure row → BlogPost mapping so pages and the editor preview agree on shape.
 export function rowToBlogPost(row: BlogPostRow): BlogPost {
   return {
