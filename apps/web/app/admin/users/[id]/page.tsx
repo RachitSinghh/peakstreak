@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@workspace/ui/componen
 
 import { getUserDetail } from "@/lib/admin-users"
 import { ContributionGraph } from "@/components/contribution-graph"
+import { Stat } from "@/components/admin/stat"
 
 export const metadata: Metadata = { title: "User · Admin", robots: { index: false } }
 export const dynamic = "force-dynamic"
@@ -108,16 +109,5 @@ export default async function AdminUserDetailPage({
         </Card>
       ) : null}
     </div>
-  )
-}
-
-function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <Card>
-      <CardContent className="pt-6">
-        <p className="text-2xl font-semibold tabular-nums">{value}</p>
-        <p className="text-muted-foreground text-sm">{label}</p>
-      </CardContent>
-    </Card>
   )
 }

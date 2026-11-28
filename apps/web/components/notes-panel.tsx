@@ -10,20 +10,13 @@ import { Textarea } from "@workspace/ui/components/textarea"
 import { cn } from "@workspace/ui/lib/utils"
 
 import { linkify } from "@/lib/linkify"
+import { formatClock } from "@/lib/time"
 
 export interface NoteEntry {
   id: string
   timestampSeconds: number | null
   body: string
   createdAt: string
-}
-
-function formatTimestamp(totalSeconds: number): string {
-  const s = Math.max(0, Math.floor(totalSeconds))
-  const h = Math.floor(s / 3600)
-  const m = Math.floor((s % 3600) / 60)
-  const mm = h > 0 ? String(m).padStart(2, "0") : String(m)
-  return `${h > 0 ? `${h}:` : ""}${mm}:${String(s % 60).padStart(2, "0")}`
 }
 
 /** Timed notes first (ascending), then untimed by creation time. */
@@ -202,7 +195,7 @@ export function NotesPanel({
               className="text-primary border-primary/40 bg-primary/10 hover:bg-primary/15 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-xs transition-colors"
             >
               <Clock className="size-3" />
-              {formatTimestamp(draftTimestamp)}
+              {formatClock(draftTimestamp)}
               <X className="size-3" />
             </button>
           ) : canStamp ? (
@@ -252,11 +245,11 @@ export function NotesPanel({
                     <button
                       type="button"
                       onClick={() => onSeek(entry.timestampSeconds!)}
-                      title={`Jump to ${formatTimestamp(entry.timestampSeconds)}`}
+                      title={`Jump to ${formatClock(entry.timestampSeconds)}`}
                       className="text-muted-foreground hover:text-primary hover:border-primary/40 border-border bg-secondary/60 mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-xs transition-colors"
                     >
                       <Play className="size-2.5 fill-current" />
-                      {formatTimestamp(entry.timestampSeconds)}
+                      {formatClock(entry.timestampSeconds)}
                     </button>
                   ) : (
                     <span className="text-muted-foreground/50 mt-0.5 shrink-0 font-mono text-xs">

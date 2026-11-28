@@ -1,6 +1,7 @@
 import { and, count, desc, eq, gte, inArray, sql } from "drizzle-orm"
 
 import { db, schema } from "@/lib/db"
+import { LAST_14_DAYS } from "@/lib/admin-sql"
 import { resolveDisplayName } from "@/lib/leaderboard-shared"
 
 // The activation funnel we care about at launch, in order. Names come straight
@@ -62,11 +63,7 @@ export async function getAdminOverview(): Promise<AdminOverview> {
     // generate_series builds every day so gaps render as empty bars, not holes.
     db.execute(sql`
       select to_char(d.day, 'YYYY-MM-DD') as day, e.name as name, count(ev.id)::int as n
-      from generate_series(
-        date_trunc('day', now()) - interval '13 days',
-        date_trunc('day', now()),
-        interval '1 day'
-      ) as d(day)
+      from ${LAST_14_DAYS}
       cross join (values ${sql.join(
         FUNNEL.map((f) => sql`(${f.name})`),
         sql`, `,

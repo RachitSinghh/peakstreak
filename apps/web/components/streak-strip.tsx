@@ -7,15 +7,7 @@ import { cn } from "@workspace/ui/lib/utils"
 
 import type { StreakSummary } from "@/lib/streaks"
 import { useCountUp } from "@/components/motion/use-count-up"
-
-function prettyShortDate(dateStr: string): string {
-  const [y, m, d] = dateStr.split("-").map(Number)
-  return new Date(Date.UTC(y!, m! - 1, d!)).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  })
-}
+import { formatDateLabel as prettyShortDate } from "@/lib/dates"
 
 export function StreakStrip({ streak }: { streak: StreakSummary }) {
   const currentStreak = useCountUp(streak.currentStreak)

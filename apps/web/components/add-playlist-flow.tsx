@@ -18,6 +18,7 @@ import {
 import { cn } from "@workspace/ui/lib/utils"
 
 import { enrollInPlaylist } from "@/app/(app)/playlists/actions"
+import { formatDateLabel, localToday } from "@/lib/dates"
 import {
   estimateDays,
   finishDate,
@@ -45,24 +46,6 @@ const PACE_PRESETS: Array<{ label: string; pace: Pace }> = [
   { label: "1 video / day", pace: { type: "videos_per_day", value: 1 } },
   { label: "2 videos / day", pace: { type: "videos_per_day", value: 2 } },
 ]
-
-function localToday(): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date())
-}
-
-function prettyDate(dateStr: string): string {
-  const [y, m, d] = dateStr.split("-").map(Number)
-  return new Date(Date.UTC(y!, m! - 1, d!)).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  })
-}
 
 export function AddPlaylistFlow({ initialUrl }: { initialUrl?: string }) {
   const [url, setUrl] = useState(initialUrl ?? "")
@@ -318,7 +301,7 @@ export function AddPlaylistFlow({ initialUrl }: { initialUrl?: string }) {
                     Estimated finish
                   </p>
                   <p className="text-lg font-semibold">
-                    {prettyDate(estimate.finish)}
+                    {formatDateLabel(estimate.finish, { year: true })}
                     <span className="text-muted-foreground ml-2 text-sm font-normal">
                       {estimate.days} day{estimate.days === 1 ? "" : "s"}
                     </span>

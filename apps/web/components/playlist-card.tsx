@@ -34,6 +34,7 @@ import { cn } from "@workspace/ui/lib/utils"
 
 import { archivePlaylist, deletePlaylist, restorePlaylist } from "@/app/(app)/playlists/actions"
 import { ShareDialog } from "@/components/share-button"
+import { formatDateLabel } from "@/lib/dates"
 import { formatDuration } from "@/lib/pace"
 
 export interface PlaylistCardProps {
@@ -55,16 +56,6 @@ export interface PlaylistCardProps {
   isCustom?: boolean
   /** Position within its grid — staggers the entrance reveal. */
   index?: number
-}
-
-function prettyDate(dateStr: string): string {
-  const [y, m, d] = dateStr.split("-").map(Number)
-  return new Date(Date.UTC(y!, m! - 1, d!)).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  })
 }
 
 export function PlaylistCard(props: PlaylistCardProps) {
@@ -216,7 +207,7 @@ export function PlaylistCard(props: PlaylistCardProps) {
         ) : (
           <p className="text-muted-foreground inline-flex items-center gap-1.5 text-xs">
             <CalendarDays className="size-3.5" />
-            Est. finish {prettyDate(props.projectedFinishDate)}
+            Est. finish {formatDateLabel(props.projectedFinishDate, { year: true })}
             <span>· {props.daysRemaining}d left</span>
             {props.aheadDays !== null && props.aheadDays !== 0 && (
               <span className={props.aheadDays > 0 ? "text-success" : "text-warning"}>

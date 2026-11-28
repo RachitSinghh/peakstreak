@@ -23,6 +23,8 @@ export default async function AdminUsersPage({
 
   const from = total === 0 ? 0 : offset + 1
   const to = offset + rows.length
+  const pageLink = (n: number) =>
+    `/admin/users?${new URLSearchParams({ ...(q ? { q } : {}), page: String(n) })}`
 
   return (
     <div className="space-y-6">
@@ -92,20 +94,14 @@ export default async function AdminUsersPage({
 
       <div className="flex justify-between text-sm">
         {pageNum > 1 ? (
-          <Link
-            href={`/admin/users?${new URLSearchParams({ ...(q ? { q } : {}), page: String(pageNum - 1) })}`}
-            className="text-primary hover:underline"
-          >
+          <Link href={pageLink(pageNum - 1)} className="text-primary hover:underline">
             ← Prev
           </Link>
         ) : (
           <span />
         )}
         {to < total ? (
-          <Link
-            href={`/admin/users?${new URLSearchParams({ ...(q ? { q } : {}), page: String(pageNum + 1) })}`}
-            className="text-primary hover:underline"
-          >
+          <Link href={pageLink(pageNum + 1)} className="text-primary hover:underline">
             Next →
           </Link>
         ) : (

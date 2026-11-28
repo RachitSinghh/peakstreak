@@ -12,6 +12,7 @@ import {
 
 export type PartnerActionState = { ok?: true; error?: string }
 
+// Shared by 4 call sites below — real reuse, kept as a function.
 function toState(result: { ok: true } | { error: string }): PartnerActionState {
   return "error" in result ? { error: result.error } : { ok: true }
 }

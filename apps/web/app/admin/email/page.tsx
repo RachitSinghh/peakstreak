@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@workspace/ui/components/card"
 
+import { DailyBarChart, Stat } from "@/components/admin/stat"
 import { getEmailHealth } from "@/lib/admin-email"
 
 export const metadata: Metadata = { title: "Email · Admin", robots: { index: false } }
@@ -9,7 +10,6 @@ export const dynamic = "force-dynamic"
 
 export default async function AdminEmailPage() {
   const e = await getEmailHealth()
-  const peak = Math.max(1, ...e.daily.map((d) => d.n))
 
   return (
     <div className="space-y-8">
@@ -47,32 +47,9 @@ export default async function AdminEmailPage() {
           <CardTitle className="text-base">Sent, last 14 days</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex items-end gap-1.5" style={{ height: 96 }}>
-            {e.daily.map((d) => (
-              <div key={d.day} className="flex flex-1 flex-col items-center gap-1">
-                <span className="text-muted-foreground text-[10px]">{d.n || ""}</span>
-                <div
-                  className="bg-primary/70 w-full rounded-sm"
-                  style={{ height: `${(d.n / peak) * 72}px`, minHeight: d.n ? 3 : 0 }}
-                  title={`${d.day}: ${d.n}`}
-                />
-                <span className="text-muted-foreground text-[10px]">{d.day.slice(5)}</span>
-              </div>
-            ))}
-          </div>
+          <DailyBarChart data={e.daily} />
         </CardContent>
       </Card>
     </div>
-  )
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <Card>
-      <CardContent className="pt-6">
-        <p className="text-2xl font-semibold tabular-nums">{value}</p>
-        <p className="text-muted-foreground text-sm">{label}</p>
-      </CardContent>
-    </Card>
   )
 }

@@ -15,6 +15,7 @@ import {
 
 export type GroupActionState = { ok?: true; slug?: string; error?: string }
 
+// Shared by 6 call sites below — real reuse, kept as a function.
 function toState(result: GroupActionResult): GroupActionState {
   return "error" in result ? { error: result.error } : { ok: true, slug: result.slug }
 }

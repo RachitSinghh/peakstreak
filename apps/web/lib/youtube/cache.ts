@@ -1,8 +1,66 @@
 import { asc, eq, sql } from "drizzle-orm"
 
-import { db, schema } from "@/lib/db"
+import { db, schema, type Db } from "@/lib/db"
 import { env } from "@/lib/env"
 import { fetchPlaylistFromYouTube, YouTubeApiError, type FetchedVideo } from "./client"
+
+type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0]
+
+/**
+ * Upserts the video cache and (re)builds the playlist's ordering join.
+ * `deleteExisting` clears the old join first — needed on a re-sync where
+ * videos may have been reordered/removed upstream, skipped for a brand-new
+ * playlist with nothing to clear.
+ */
+async function upsertVideosAndLink(
+  tx: Tx,
+  playlistId: string,
+  videos: FetchedVideo[],
+  { deleteExisting }: { deleteExisting: boolean },
+): Promise<void> {
+  await tx
+    .insert(schema.videos)
+    .values(
+      videos.map((v) => ({
+        youtubeVideoId: v.youtubeVideoId,
+        title: v.title,
+        durationSeconds: v.durationSeconds,
+        thumbnailUrl: v.thumbnailUrl,
+        isEmbeddable: v.isEmbeddable,
+      })),
+    )
+    .onConflictDoUpdate({
+      target: schema.videos.youtubeVideoId,
+      set: {
+        title: sql`excluded.title`,
+        durationSeconds: sql`excluded.duration_seconds`,
+        thumbnailUrl: sql`excluded.thumbnail_url`,
+        isAvailable: sql`true`,
+        // Two-way self-heal: a runtime-flagged false flips back to true
+        // here if the owner re-enables embedding.
+        isEmbeddable: sql`excluded.is_embeddable`,
+        updatedAt: sql`now()`,
+      },
+    })
+
+  if (deleteExisting) {
+    await tx.delete(schema.playlistVideos).where(eq(schema.playlistVideos.playlistId, playlistId))
+  }
+
+  const videoRows = await tx
+    .select({ id: schema.videos.id, youtubeVideoId: schema.videos.youtubeVideoId })
+    .from(schema.videos)
+    .where(sql`${schema.videos.youtubeVideoId} in ${videos.map((v) => v.youtubeVideoId)}`)
+  const idByYoutubeId = new Map(videoRows.map((r) => [r.youtubeVideoId, r.id]))
+
+  await tx.insert(schema.playlistVideos).values(
+    videos.map((v) => ({
+      playlistId,
+      videoId: idByYoutubeId.get(v.youtubeVideoId)!,
+      position: v.position,
+    })),
+  )
+}
 
 export interface CachedVideo {
   id: string
@@ -103,53 +161,10 @@ export async function getOrSyncPlaylist(youtubePlaylistId: string): Promise<Cach
       })
       .returning()
 
+    // Rebuild the ordering join — videos can be re-ordered/removed upstream.
+    // Progress/notes reference videos and enrollments, never this table.
     if (fetched.videos.length > 0) {
-      await tx
-        .insert(schema.videos)
-        .values(
-          fetched.videos.map((v) => ({
-            youtubeVideoId: v.youtubeVideoId,
-            title: v.title,
-            durationSeconds: v.durationSeconds,
-            thumbnailUrl: v.thumbnailUrl,
-            isEmbeddable: v.isEmbeddable,
-          })),
-        )
-        .onConflictDoUpdate({
-          target: schema.videos.youtubeVideoId,
-          set: {
-            title: sql`excluded.title`,
-            durationSeconds: sql`excluded.duration_seconds`,
-            thumbnailUrl: sql`excluded.thumbnail_url`,
-            isAvailable: sql`true`,
-            // Two-way self-heal: a runtime-flagged false flips back to true
-            // here if the owner re-enables embedding.
-            isEmbeddable: sql`excluded.is_embeddable`,
-            updatedAt: sql`now()`,
-          },
-        })
-
-      // Rebuild the ordering join — videos can be re-ordered/removed upstream.
-      // Progress/notes reference videos and enrollments, never this table.
-      await tx
-        .delete(schema.playlistVideos)
-        .where(eq(schema.playlistVideos.playlistId, playlistRow!.id))
-
-      const videoRows = await tx
-        .select({ id: schema.videos.id, youtubeVideoId: schema.videos.youtubeVideoId })
-        .from(schema.videos)
-        .where(
-          sql`${schema.videos.youtubeVideoId} in ${fetched.videos.map((v) => v.youtubeVideoId)}`,
-        )
-      const idByYoutubeId = new Map(videoRows.map((r) => [r.youtubeVideoId, r.id]))
-
-      await tx.insert(schema.playlistVideos).values(
-        fetched.videos.map((v) => ({
-          playlistId: playlistRow!.id,
-          videoId: idByYoutubeId.get(v.youtubeVideoId)!,
-          position: v.position,
-        })),
-      )
+      await upsertVideosAndLink(tx, playlistRow!.id, fetched.videos, { deleteExisting: true })
     }
 
     return playlistRow!
@@ -188,45 +203,8 @@ export async function createCustomPlaylist(
       })
       .returning()
 
-    // ponytail: video upsert + ordering-join mirrors getOrSyncPlaylist's block
-    // (no delete — brand-new playlist). Kept inline rather than threading
-    // Drizzle's tx generics through a shared helper for two call sites.
-    await tx
-      .insert(schema.videos)
-      .values(
-        videos.map((v) => ({
-          youtubeVideoId: v.youtubeVideoId,
-          title: v.title,
-          durationSeconds: v.durationSeconds,
-          thumbnailUrl: v.thumbnailUrl,
-          isEmbeddable: v.isEmbeddable,
-        })),
-      )
-      .onConflictDoUpdate({
-        target: schema.videos.youtubeVideoId,
-        set: {
-          title: sql`excluded.title`,
-          durationSeconds: sql`excluded.duration_seconds`,
-          thumbnailUrl: sql`excluded.thumbnail_url`,
-          isAvailable: sql`true`,
-          isEmbeddable: sql`excluded.is_embeddable`,
-          updatedAt: sql`now()`,
-        },
-      })
-
-    const videoRows = await tx
-      .select({ id: schema.videos.id, youtubeVideoId: schema.videos.youtubeVideoId })
-      .from(schema.videos)
-      .where(sql`${schema.videos.youtubeVideoId} in ${videos.map((v) => v.youtubeVideoId)}`)
-    const idByYoutubeId = new Map(videoRows.map((r) => [r.youtubeVideoId, r.id]))
-
-    await tx.insert(schema.playlistVideos).values(
-      videos.map((v) => ({
-        playlistId: playlistRow!.id,
-        videoId: idByYoutubeId.get(v.youtubeVideoId)!,
-        position: v.position,
-      })),
-    )
+    // No delete — brand-new playlist, nothing to clear first.
+    await upsertVideosAndLink(tx, playlistRow!.id, videos, { deleteExisting: false })
 
     return playlistRow!
   })

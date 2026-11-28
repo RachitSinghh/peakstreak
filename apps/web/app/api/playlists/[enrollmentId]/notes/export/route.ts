@@ -2,14 +2,7 @@ import { z } from "zod"
 
 import { currentUserId } from "@/lib/auth"
 import { getPlaylistNotes } from "@/lib/notes"
-
-function clockLabel(totalSeconds: number): string {
-  const s = Math.max(0, Math.floor(totalSeconds))
-  const h = Math.floor(s / 3600)
-  const m = Math.floor((s % 3600) / 60)
-  const mm = h > 0 ? String(m).padStart(2, "0") : String(m)
-  return `${h > 0 ? `${h}:` : ""}${mm}:${String(s % 60).padStart(2, "0")}`
-}
+import { formatClock as clockLabel } from "@/lib/time"
 
 /**
  * PS-11: one-click notes export — every note for the playlist compiled
