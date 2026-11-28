@@ -8,6 +8,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - If Ponytail is unavailable or fails, stop and tell me instead of continuing without it.
 
 ## Code style
+- Use your /
 - Write no comments of any kind: no inline comments, block comments, docstrings, or TODOs.
 - Do not remove comments from existing code unless I ask.
 - Make code self-explanatory through clear names and small functions.
@@ -19,6 +20,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Name branches by type and purpose, for example `fix/login-redirect` or `feat/stripe-integration`.
 
 ## After finishing
+- Use /i-have-adhd:i-have-adhd to explain things.
 - Summarize in 3-4 short bullet points, one line each.
 - Cover what changed, which files were touched, and anything I need to act on.
 - Skip step-by-step recaps, restating my request, and closing offers.
