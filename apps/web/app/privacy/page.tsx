@@ -32,7 +32,7 @@ PeakStreak ("we," "our") helps you track how long a YouTube playlist takes to fi
 
 - We never request access to your actual YouTube account, watch history, or subscriptions. Sign-in with Google only confirms your identity (name, email, photo) — nothing more.
 - We never sell your data.
-- We never show your notes, email, or activity to anyone but you (accepted followers can see streak/activity stats you've chosen to share — see the in-app follow settings; your notes are never shared with anyone).
+- We never show your notes, email, or activity to anyone but you.
 
 ## Who else sees it
 
@@ -43,7 +43,6 @@ PeakStreak ("we," "our") helps you track how long a YouTube playlist takes to fi
 ## Your choices
 
 - Turn off reminder emails any time from Settings, or via the one-click unsubscribe link in any reminder email.
-- Control whether your stats are visible to other users via the leaderboard and follow settings in the app.
 - To request a copy of your data or to have your account and data deleted, reach us through the [feedback form](/feedback) — we don't yet have a self-service delete button, so this is handled manually, but we will act on it.
 
 ## Changes

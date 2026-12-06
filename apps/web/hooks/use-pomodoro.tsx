@@ -16,8 +16,6 @@ import {
   useState,
 } from "react"
 
-import { setStudying } from "@/lib/study-signal"
-
 export type Phase = "idle" | "work" | "short_break" | "long_break" | "done"
 
 export type PomodoroSettings = {
@@ -230,13 +228,6 @@ export function PomodoroProvider({ children }: { children: React.ReactNode }) {
           if (natural) {
             setCelebrationKey((k) => k + 1)
             if (settings.soundEnabled) playCue(CUE_BREAK, CHIME_BREAK)
-            // FT-S2: bank this completed focus interval toward today's study time.
-            void fetch("/api/study-time/focus", {
-              method: "POST",
-              headers: { "content-type": "application/json" },
-              body: JSON.stringify({ seconds: phaseSeconds("work", settings) }),
-              keepalive: true,
-            }).catch(() => {})
           }
           // FT-PM5: scheduled run finished all its work intervals.
           if (natural && prev.targetCycles != null && done >= prev.targetCycles) {
@@ -284,11 +275,6 @@ export function PomodoroProvider({ children }: { children: React.ReactNode }) {
       playCue(CUE_TICK, CHIME_TICK)
     }
   }, [running, state.phase, remaining, settings.soundEnabled])
-
-  // FT-S1: a running work interval means the user is studying.
-  useEffect(() => {
-    setStudying("pomodoro", running && state.phase === "work")
-  }, [running, state.phase])
 
   const start = useCallback(() => {
     if (settings.soundEnabled) playCue(CUE_START, CHIME_START)

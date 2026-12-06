@@ -145,6 +145,7 @@ export function SettingsForm(props: {
       )}
 
       <div className="border-border flex flex-col gap-4 border-t pt-6">
+        {/*
         <div className="border-border bg-card flex items-center justify-between rounded-xl border p-4">
           <div>
             <Label htmlFor="leaderboard-toggle">Show me on the leaderboard</Label>
@@ -160,9 +161,9 @@ export function SettingsForm(props: {
             className="accent-primary size-5"
           />
         </div>
+        */}
 
-        {showOnLeaderboard && (
-          <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2">
             <Label htmlFor="display-name">Display name</Label>
             <Input
               id="display-name"
@@ -175,25 +176,18 @@ export function SettingsForm(props: {
               Leave blank to use your first name, or an anonymous label if you have none.
             </p>
           </div>
-        )}
       </div>
 
       <div className="border-border flex flex-col gap-4 border-t pt-6">
         <div className="flex flex-col gap-2">
           <Label htmlFor="username">Username</Label>
-          <div className="flex items-center">
-            <span className="border-border bg-secondary text-muted-foreground rounded-l-md border border-r-0 px-3 py-2 text-sm">
-              /u/
-            </span>
-            <Input
-              id="username"
-              value={username}
-              maxLength={30}
-              placeholder="your-handle"
-              className="rounded-l-none"
-              onChange={(e) => setUsername(e.target.value)}
-            />
-          </div>
+          <Input
+            id="username"
+            value={username}
+            maxLength={30}
+            placeholder="your-handle"
+            onChange={(e) => setUsername(e.target.value)}
+          />
           {activeCheck ? (
             <p
               className={cn(
@@ -205,8 +199,7 @@ export function SettingsForm(props: {
             </p>
           ) : (
             <p className="text-muted-foreground text-xs">
-              3–30 characters, lowercase letters, numbers and hyphens. Sets your profile
-              address so others can find and follow you.
+              3–30 characters, lowercase letters, numbers and hyphens.
             </p>
           )}
         </div>
@@ -222,11 +215,6 @@ export function SettingsForm(props: {
             onChange={(e) => setBio(e.target.value)}
           />
         </div>
-
-        <p className="text-muted-foreground text-xs">
-          Your profile is private. Only people whose follow request you accept can see your
-          streak, hours, and activity.
-        </p>
       </div>
 
       <Button onClick={submit} disabled={pending} className="self-start">

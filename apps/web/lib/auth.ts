@@ -8,7 +8,6 @@ import GitHub from "next-auth/providers/github"
 import Google from "next-auth/providers/google"
 
 import { track } from "@/lib/analytics"
-import { clearPresence } from "@/lib/presence"
 import { db, schema } from "@/lib/db"
 import { env, githubOAuthEnabled, googleOAuthEnabled } from "@/lib/env"
 import { ensureUserDefaults } from "@/lib/user"
@@ -98,12 +97,6 @@ const nextAuth = NextAuth({
         await ensureUserDefaults(user.id)
         track("signup", { userId: user.id, properties: { method: "oauth" } })
       }
-    },
-    // FT-S1: drop presence right away on logout instead of waiting for the
-    // 45s TTL to lapse.
-    async signOut(message) {
-      const userId = "token" in message ? message.token?.sub : undefined
-      if (userId) await clearPresence(userId)
     },
   },
 })
