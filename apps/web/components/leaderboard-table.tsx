@@ -1,20 +1,15 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
 import { cn } from "@workspace/ui/lib/utils"
 
 import { formatDuration } from "@/lib/pace"
-import { NudgeButton } from "@/components/nudge-button"
 import {
   LEADERBOARD_METRICS,
   rankBy,
-  shouldNudgeFriends,
   type LeaderboardMetric,
   type LeaderboardRow,
 } from "@/lib/leaderboard-shared"
-
-type Board = "community" | "friends"
 
 function medal(rank: number): string | null {
   return rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : null
@@ -33,54 +28,15 @@ function cellValue(row: LeaderboardRow, metric: LeaderboardMetric): string {
   }
 }
 
-export function LeaderboardTable({
-  community,
-  friends,
-  followedCount,
-}: {
-  community: LeaderboardRow[]
-  friends: LeaderboardRow[]
-  followedCount: number
-}) {
-  const [board, setBoard] = useState<Board>("community")
+export function LeaderboardTable({ rows }: { rows: LeaderboardRow[] }) {
   const [metric, setMetric] = useState<LeaderboardMetric>("videos")
-
-  const nudgeFriends = board === "friends" && shouldNudgeFriends(followedCount)
-  const rows = board === "friends" ? friends : community
   const ranked = rankBy(rows, metric)
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex gap-2">
-        {(["community", "friends"] as const).map((b) => (
-          <button
-            key={b}
-            type="button"
-            onClick={() => setBoard(b)}
-            className={cn(
-              "rounded-lg border px-3 py-1.5 text-sm font-medium capitalize transition-colors",
-              board === b
-                ? "border-primary bg-primary/10 text-foreground"
-                : "border-border text-muted-foreground hover:bg-secondary",
-            )}
-          >
-            {b}
-          </button>
-        ))}
-      </div>
-
-      {nudgeFriends && (
-        <div className="border-border bg-card text-muted-foreground rounded-xl border border-dashed p-4 text-sm">
-          Follow at least two people to see a friends ranking. Find learners on the Community
-          board and open their profile to follow them.
-        </div>
-      )}
-
       {ranked.length === 0 ? (
         <div className="border-border bg-card text-muted-foreground rounded-xl border border-dashed px-6 py-12 text-center text-sm">
-          {board === "friends"
-            ? "None of the people you follow are on the board yet."
-            : "No one's on the board yet. Complete a video to claim the first spot."}
+          No one&apos;s on the board yet. Complete a video to claim the first spot.
         </div>
       ) : (
         <>
@@ -136,20 +92,10 @@ export function LeaderboardTable({
                     {medal(rank) ?? rank}
                   </td>
                   <td className="px-4 py-3">
-                    <Link
-                      href={`/u/${row.username ?? row.userId}`}
-                      className="font-medium hover:underline"
-                    >
-                      {row.displayName}
-                    </Link>
+                    <span className="font-medium">{row.displayName}</span>
                     {row.isCurrentUser && (
                       <span className="bg-primary/15 text-primary ml-2 rounded px-1.5 py-0.5 text-xs">
                         You
-                      </span>
-                    )}
-                    {board === "friends" && !row.isCurrentUser && (
-                      <span className="ml-2 inline-block align-middle">
-                        <NudgeButton toUserId={row.userId} variant="ghost" />
                       </span>
                     )}
                   </td>

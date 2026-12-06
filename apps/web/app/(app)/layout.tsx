@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
-import { ListTodo, Trophy, Users } from "lucide-react"
+import { ListTodo } from "lucide-react"
 
 import { Button } from "@workspace/ui/components/button"
 
@@ -9,8 +9,6 @@ import { UserMenu } from "@/components/user-menu"
 import { Wordmark } from "@/components/wordmark"
 import { PomodoroProvider } from "@/hooks/use-pomodoro"
 import { PomodoroWidget } from "@/components/pomodoro-widget"
-import { PresenceHeartbeat } from "@/components/presence-heartbeat"
-import { WhosStudyingSidebar } from "@/components/whos-studying-sidebar"
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const session = await auth()
@@ -32,6 +30,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
               <ListTodo className="text-primary size-4" />
               <span className="hidden sm:inline">Tasks</span>
             </Link>
+            {/*
             <Link
               href="/leaderboard"
               className="text-foreground hover:bg-secondary inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors"
@@ -39,16 +38,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
               <Trophy className="text-primary size-4" />
               <span className="hidden sm:inline">Leaderboard</span>
             </Link>
-            <Link
-              href="/groups"
-              className="text-foreground hover:bg-secondary inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors"
-            >
-              <Users className="text-primary size-4" />
-              <span className="hidden sm:inline">Groups</span>
-            </Link>
+            */}
           </div>
           <div className="flex items-center gap-3">
-            <WhosStudyingSidebar />
             <Button size="sm" render={<Link href="/playlists/new" />}>
               Add playlist
             </Button>
@@ -62,7 +54,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </header>
       <main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
       <PomodoroWidget />
-      <PresenceHeartbeat />
     </div>
     </PomodoroProvider>
   )

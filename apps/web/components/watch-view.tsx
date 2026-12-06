@@ -27,7 +27,6 @@ import { UpNextList } from "@/components/up-next-list"
 import { usePomodoro } from "@/hooks/use-pomodoro"
 import { formatDuration } from "@/lib/pace"
 import { cyclesForTask } from "@/lib/pomodoro"
-import { setStudying } from "@/lib/study-signal"
 import { formatClock } from "@/lib/time"
 
 /* ── YouTube IFrame Player API (official embed only, per ToS) ── */
@@ -300,8 +299,6 @@ export function WatchView({
           const player = playerRef.current
           if (!player || typeof player.getPlayerState !== "function") return
           const playing = player.getPlayerState() === window.YT!.PlayerState.PLAYING
-          // FT-S1: watching a playing video counts as studying.
-          setStudying("watch", playing)
           if (!playing) return
 
           const rate = player.getPlaybackRate?.() || 1
@@ -327,7 +324,6 @@ export function WatchView({
     return () => {
       cancelled = true
       if (tickTimer) clearInterval(tickTimer)
-      setStudying("watch", false)
       document.removeEventListener("visibilitychange", onHide)
       window.removeEventListener("pagehide", onPageHide)
       void sendHeartbeat(true)
@@ -372,12 +368,9 @@ export function WatchView({
         void sendHeartbeat()
       }
     }
-    // FT-S1: an active YouTube-popup session also counts as studying.
-    setStudying("watch", true)
     const timer = setInterval(tick, 1000)
     return () => {
       clearInterval(timer)
-      setStudying("watch", false)
       void sendHeartbeat(true)
     }
   }, [popupState, current.durationSeconds, sendHeartbeat])

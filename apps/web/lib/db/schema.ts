@@ -105,114 +105,6 @@ export const passwordResetTokens = pgTable(
   (t) => [index("password_reset_tokens_user_idx").on(t.userId)],
 )
 
-// SOC-02: directional follow graph with approval. A follow starts `pending`
-// (a request) and becomes `accepted` when the followee approves. The follower
-// can see the followee's profile/activity only once accepted. PK on the pair
-// dedups; the extra index covers "who follows/requested this user".
-export const follows = pgTable(
-  "follows",
-  {
-    followerId: uuid("follower_id")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
-    followeeId: uuid("followee_id")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
-    status: text("status", { enum: ["pending", "accepted"] })
-      .notNull()
-      .default("pending"),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-  },
-  (t) => [
-    primaryKey({ columns: [t.followerId, t.followeeId] }),
-    index("follows_followee_idx").on(t.followeeId),
-  ],
-)
-
-// SOC-08: one-tap prewritten encouragement between users. Also the in-app
-// notification store — an unseen row (seen_at null) is a pending notification
-// shown on the recipient's dashboard, marked seen on view.
-export const nudges = pgTable(
-  "nudges",
-  {
-    id: uuid("id").primaryKey().defaultRandom(),
-    fromUserId: uuid("from_user_id")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
-    toUserId: uuid("to_user_id")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
-    kind: text("kind", { enum: ["cheer", "streak"] }).notNull().default("cheer"),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-    seenAt: timestamp("seen_at", { withTimezone: true }),
-  },
-  (t) => [index("nudges_recipient_idx").on(t.toUserId, t.seenAt)],
-)
-
-// SOC-05: a mutual 1:1 accountability partnership on the follow model. Created
-// pending (a request), accepted by the addressee; decline/end deletes the row.
-// Exactly one accepted partnership per user is enforced in app code at accept
-// time. ponytail: not race-proof — add a partial unique index if it matters.
-export const partnerships = pgTable(
-  "partnerships",
-  {
-    id: uuid("id").primaryKey().defaultRandom(),
-    requesterId: uuid("requester_id")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
-    addresseeId: uuid("addressee_id")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
-    status: text("status", { enum: ["pending", "accepted"] })
-      .notNull()
-      .default("pending"),
-    ...timestamps,
-  },
-  (t) => [
-    uniqueIndex("partnerships_pair_idx").on(t.requesterId, t.addresseeId),
-    index("partnerships_addressee_idx").on(t.addresseeId),
-  ],
-)
-
-// SOC-06: small study groups. A group has one owner and a capped member list;
-// `group_members` is the join table (PK on the pair dedups membership).
-export const studyGroups = pgTable("study_groups", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  name: text("name").notNull(),
-  slug: text("slug").notNull().unique(),
-  description: text("description"),
-  ownerId: uuid("owner_id")
-    .notNull()
-    .references(() => users.id, { onDelete: "cascade" }),
-  // SOC-07: the source playlist cloned per-member as the group goal (null = no goal).
-  goalPlaylistId: uuid("goal_playlist_id").references(() => playlists.id, { onDelete: "set null" }),
-  // Min members who must study each day to keep the group streak alive.
-  goalStreakThreshold: integer("goal_streak_threshold").notNull().default(1),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-})
-
-export const groupMembers = pgTable(
-  "group_members",
-  {
-    groupId: uuid("group_id")
-      .notNull()
-      .references(() => studyGroups.id, { onDelete: "cascade" }),
-    userId: uuid("user_id")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
-    role: text("role", { enum: ["owner", "member"] }).notNull().default("member"),
-    // SOC-07: this member's personal clone of the group goal (null until a goal is set).
-    goalEnrollmentId: uuid("goal_enrollment_id").references(() => userPlaylists.id, {
-      onDelete: "set null",
-    }),
-    joinedAt: timestamp("joined_at", { withTimezone: true }).notNull().defaultNow(),
-  },
-  (t) => [
-    primaryKey({ columns: [t.groupId, t.userId] }),
-    index("group_members_user_idx").on(t.userId),
-  ],
-)
-
 // ── Shared YouTube metadata cache (not user-owned) ──────────────
 
 export const playlists = pgTable("playlists", {
@@ -346,10 +238,6 @@ export const dailyActivity = pgTable(
     activityDate: date("activity_date").notNull(),
     videosCompleted: integer("videos_completed").notNull().default(0),
     secondsWatched: integer("seconds_watched").notNull().default(0),
-    // FT-S2: Pomodoro focus seconds. Kept separate from secondsWatched so the
-    // watch-time stats (leaderboard, heatmap) stay pure; "active learning
-    // time" = secondsWatched + focusSeconds.
-    focusSeconds: integer("focus_seconds").notNull().default(0),
     // A streak-freeze day: no activity, but the streak survived through it.
     isFrozen: boolean("is_frozen").notNull().default(false),
     ...timestamps,

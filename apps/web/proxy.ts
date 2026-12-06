@@ -13,10 +13,7 @@ const PROTECTED_PAGE_PREFIXES = [
   "/tasks",
   "/leaderboard",
   "/profile",
-  "/g",
-  "/groups",
   "/p",
-  "/u",
   "/admin",
 ]
 

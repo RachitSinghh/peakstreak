@@ -1,4 +1,4 @@
-import { and, eq, gte, sql } from "drizzle-orm"
+import { eq, gte, sql } from "drizzle-orm"
 
 import { db, schema } from "@/lib/db"
 import { addDays, localDateString } from "@/lib/dates"
@@ -57,34 +57,6 @@ export async function getLeaderboard(
 
   const rows = (await buildRows(visible, currentUserId, now)).filter(hasActivity)
   return { rows, currentUserHidden }
-}
-
-/**
- * SOC-04: the Friends board — the current user plus everyone they follow
- * (accepted only). No `showOnLeaderboard` gate: an accepted follow already
- * grants profile visibility, so the same stats are consented to. Every friend
- * is shown regardless of activity (that's the point of accountability).
- */
-export async function getFriendsLeaderboard(
-  currentUserId: string,
-  now: Date = new Date(),
-): Promise<{ rows: LeaderboardRow[]; followedCount: number }> {
-  const [self, followed] = await Promise.all([
-    db.select(RANKABLE_USER_COLUMNS).from(schema.users).where(eq(schema.users.id, currentUserId)),
-    db
-      .select(RANKABLE_USER_COLUMNS)
-      .from(schema.follows)
-      .innerJoin(schema.users, eq(schema.users.id, schema.follows.followeeId))
-      .where(
-        and(
-          eq(schema.follows.followerId, currentUserId),
-          eq(schema.follows.status, "accepted"),
-        ),
-      ),
-  ])
-
-  const rows = await buildRows([...self, ...followed], currentUserId, now)
-  return { rows, followedCount: followed.length }
 }
 
 /** Turn a set of users into leaderboard rows. Aggregates are scanned in full */

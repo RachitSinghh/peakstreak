@@ -4,7 +4,7 @@ import { Trophy } from "lucide-react"
 
 import { track } from "@/lib/analytics"
 import { requireUserId } from "@/lib/auth"
-import { getFriendsLeaderboard, getLeaderboard } from "@/lib/leaderboard"
+import { getLeaderboard } from "@/lib/leaderboard"
 import { LeaderboardTable } from "@/components/leaderboard-table"
 import { FadeUp } from "@/components/motion/fade-up"
 
@@ -12,10 +12,7 @@ export const metadata: Metadata = { title: "Leaderboard" }
 
 export default async function LeaderboardPage() {
   const userId = await requireUserId()
-  const [{ rows, currentUserHidden }, friends] = await Promise.all([
-    getLeaderboard(userId),
-    getFriendsLeaderboard(userId),
-  ])
+  const { rows, currentUserHidden } = await getLeaderboard(userId)
   void track("leaderboard_viewed", { userId })
 
   return (
@@ -45,11 +42,7 @@ export default async function LeaderboardPage() {
       )}
 
       <FadeUp delay={0.08}>
-        <LeaderboardTable
-          community={rows}
-          friends={friends.rows}
-          followedCount={friends.followedCount}
-        />
+        <LeaderboardTable rows={rows} />
       </FadeUp>
     </div>
   )
