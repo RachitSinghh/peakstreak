@@ -1,110 +1,23 @@
-"use client"
-
-import { useEffect, useRef } from "react"
-
-const GLOW = 672 // px — the follow glow's box size (matches h/w below)
-
-/**
- * Ambient hero backdrop: a lavender glow that trails the cursor across the
- * hero (chasing it, so the pointer always stays a step ahead), over a faint
- * grid with a second slow-drifting glow for depth. Holds still and simply
- * drifts under prefers-reduced-motion.
- */
 export function Ambient() {
-  const root = useRef<HTMLDivElement>(null)
-  const follow = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const el = follow.current
-    const container = root.current
-    if (!el || !container) return
-    // the hero section is the ambient layer's parent — track the pointer over it
-    const surface = container.parentElement ?? container
-
-    // SEO-12: gsap loaded on demand instead of a static top-level import, so
-    // its bytes aren't part of the homepage's initial JS bundle.
-    let ctx: { revert: () => void } | undefined
-    let cancelled = false
-
-    import("gsap").then(({ default: gsap }) => {
-      if (cancelled) return
-      ctx = gsap.context(() => {
-        const mm = gsap.matchMedia()
-
-        // resting position: horizontally centred, sitting just above the fold
-        const rest = () => {
-          const r = surface.getBoundingClientRect()
-          gsap.set(el, { x: r.width / 2 - GLOW / 2, y: -GLOW / 3 })
-        }
-        rest()
-
-        mm.add("(prefers-reduced-motion: no-preference)", () => {
-          // (The second glow's gentle drift is now a pure-CSS `.ps-drift`
-          // animation — no GSAP tick needed to keep it alive.)
-
-          // smooth trailing follow — the glow eases toward the pointer
-          const xTo = gsap.quickTo(el, "x", { duration: 0.9, ease: "power3.out" })
-          const yTo = gsap.quickTo(el, "y", { duration: 0.9, ease: "power3.out" })
-
-          const onMove = (e: PointerEvent) => {
-            const r = surface.getBoundingClientRect()
-            xTo(e.clientX - r.left - GLOW / 2)
-            yTo(e.clientY - r.top - GLOW / 2)
-          }
-          const onLeave = () => {
-            const r = surface.getBoundingClientRect()
-            xTo(r.width / 2 - GLOW / 2)
-            yTo(-GLOW / 3)
-          }
-
-          surface.addEventListener("pointermove", onMove)
-          surface.addEventListener("pointerleave", onLeave)
-          return () => {
-            surface.removeEventListener("pointermove", onMove)
-            surface.removeEventListener("pointerleave", onLeave)
-          }
-        })
-
-        // reduced motion: everything stays put
-        mm.add("(prefers-reduced-motion: reduce)", () => rest())
-      }, root)
-    })
-
-    return () => {
-      cancelled = true
-      ctx?.revert()
-    }
-  }, [])
-
   return (
-    <div
-      ref={root}
-      aria-hidden
-      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-    >
-      {/* faint grid, faded toward the edges */}
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <div
-        className="absolute inset-0 opacity-[0.35]"
+        className="absolute inset-0 opacity-40 dark:opacity-25"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #23252a 1px, transparent 1px), linear-gradient(to bottom, #23252a 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
+            "radial-gradient(40% 50% at 15% 10%, #b3f3d8, transparent), radial-gradient(40% 50% at 85% 5%, #d8c9ff, transparent), radial-gradient(45% 50% at 50% 30%, #b8d1ff, transparent)",
+          maskImage: "linear-gradient(to bottom, #000 40%, transparent)",
+          WebkitMaskImage: "linear-gradient(to bottom, #000 40%, transparent)",
+        }}
+      />
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage: "radial-gradient(var(--border) 1.5px, transparent 1.5px)",
+          backgroundSize: "24px 24px",
           maskImage: "radial-gradient(120% 90% at 50% 0%, #000 25%, transparent 75%)",
           WebkitMaskImage: "radial-gradient(120% 90% at 50% 0%, #000 25%, transparent 75%)",
         }}
-      />
-      {/* cursor-following lavender glow — blur trimmed from 120px to 100px:
-          a 672px box at a 120px blur is one of the most expensive things to
-          repaint, and the difference is imperceptible in the design. */}
-      <div
-        ref={follow}
-        className="absolute top-0 left-0 h-[42rem] w-[42rem] rounded-full blur-[100px] will-change-transform"
-        style={{ background: "radial-gradient(circle, rgba(94,106,210,0.30), transparent 62%)" }}
-      />
-      {/* second, slow-drifting glow for depth (CSS-driven drift) */}
-      <div
-        className="ps-drift absolute top-24 right-[8%] h-[30rem] w-[30rem] rounded-full blur-[100px] will-change-transform"
-        style={{ background: "radial-gradient(circle, rgba(94,106,210,0.14), transparent 65%)" }}
       />
     </div>
   )

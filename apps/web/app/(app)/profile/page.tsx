@@ -17,7 +17,7 @@ export default async function MyProfilePage() {
   const actions = (
     <Link
       href="/settings"
-      className="text-primary inline-flex items-center gap-1 text-sm hover:underline"
+      className="text-brand inline-flex items-center gap-1 text-sm hover:underline"
     >
       <Pencil className="size-3.5" />
       Edit profile

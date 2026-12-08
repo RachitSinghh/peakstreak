@@ -23,7 +23,7 @@ export default async function AdminBlogPage() {
         </div>
         <Link
           href="/admin/blog/new"
-          className="bg-primary text-primary-foreground rounded-lg px-4 py-2 text-sm font-medium hover:opacity-90"
+          className="bg-primary text-primary-foreground rounded-md px-4 py-2 text-sm font-medium hover:opacity-90"
         >
           New post
         </Link>
@@ -34,7 +34,7 @@ export default async function AdminBlogPage() {
           <CardContent className="flex flex-col items-center gap-4 py-10 text-center text-sm">
             <p className="text-muted-foreground">No posts yet.</p>
             <form action={importPostsAction}>
-              <button className="border-border rounded-lg border px-4 py-2 text-sm hover:bg-secondary">
+              <button className="border-border rounded-md border px-4 py-2 text-sm hover:bg-secondary">
                 Import existing markdown posts
               </button>
             </form>
@@ -65,7 +65,7 @@ export default async function AdminBlogPage() {
                     <td className="px-4 py-3">
                       <span
                         className={
-                          p.status === "published" ? "text-primary" : "text-muted-foreground"
+                          p.status === "published" ? "text-brand" : "text-muted-foreground"
                         }
                       >
                         {p.status}

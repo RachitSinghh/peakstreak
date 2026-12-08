@@ -79,19 +79,19 @@ export default function LandingPage() {
         <Faq />
 
         {/* closing CTA */}
-        <section className="mx-auto max-w-5xl px-4 pt-20 pb-28 text-center sm:pt-28">
-          <div className="border-border bg-card/60 relative overflow-hidden rounded-3xl border px-6 py-20">
+        <section className="mx-auto max-w-[1400px] px-4 sm:px-6 pt-20 pb-28 text-center sm:pt-28">
+          <div className="border-border bg-card relative overflow-hidden rounded-xl border px-6 py-20">
             {/* lavender wash echoing the hero glow — the last premium beat */}
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(70% 120% at 50% 0%, rgba(94,106,210,0.16), transparent 60%)",
+                  "radial-gradient(70% 120% at 50% 0%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 60%)",
               }}
             />
             <div className="relative">
-              <h2 className="text-foreground mx-auto max-w-xl text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+              <h2 className="text-foreground mx-auto max-w-xl text-3xl font-medium tracking-[-0.04em] text-balance sm:text-4xl">
                 Stop saving playlists. Start finishing them.
               </h2>
               <div className="mt-8 flex justify-center">

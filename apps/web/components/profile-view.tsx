@@ -67,22 +67,22 @@ export function ProfileView({
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <Stat
-          icon={<Flame className="text-primary size-3.5" />}
+          icon={<Flame className="text-brand size-3.5" />}
           label="Current streak"
           value={`${profile.currentStreak}d`}
         />
         <Stat
-          icon={<Trophy className="text-primary size-3.5" />}
+          icon={<Trophy className="text-brand size-3.5" />}
           label="Longest streak"
           value={`${profile.longestStreak}d`}
         />
         <Stat
-          icon={<ListChecks className="text-primary size-3.5" />}
+          icon={<ListChecks className="text-brand size-3.5" />}
           label="Playlists done"
           value={String(profile.playlistsCompleted)}
         />
         <Stat
-          icon={<Timer className="text-primary size-3.5" />}
+          icon={<Timer className="text-brand size-3.5" />}
           label="Learning time"
           value={formatDuration(profile.totalWatchSeconds)}
         />

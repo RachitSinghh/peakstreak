@@ -82,9 +82,9 @@ export default async function WatchPage({
       {openTask && (
         <Link
           href="/tasks"
-          className="border-border bg-muted/40 hover:bg-muted mb-3 flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors"
+          className="border-border bg-muted/40 hover:bg-muted mb-3 flex items-center gap-2 rounded-md border px-3 py-2 text-sm transition-colors"
         >
-          <ClipboardList className="text-primary size-4 shrink-0" />
+          <ClipboardList className="text-brand size-4 shrink-0" />
           <span className="min-w-0 flex-1 truncate">
             In your tasks: <span className="font-medium">{openTask.title}</span>
             {openTask.completed ? " · done" : ` · ~${openTask.estimatedDurationMinutes}m`}

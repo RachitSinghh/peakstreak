@@ -5,6 +5,7 @@ import { ListTodo } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
 
 import { auth } from "@/lib/auth"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { UserMenu } from "@/components/user-menu"
 import { Wordmark } from "@/components/wordmark"
 import { PomodoroProvider } from "@/hooks/use-pomodoro"
@@ -25,22 +26,23 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             </Link>
             <Link
               href="/tasks"
-              className="text-foreground hover:bg-secondary inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors"
+              className="text-foreground hover:bg-secondary inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors"
             >
-              <ListTodo className="text-primary size-4" />
+              <ListTodo className="text-brand size-4" />
               <span className="hidden sm:inline">Tasks</span>
             </Link>
             {/*
             <Link
               href="/leaderboard"
-              className="text-foreground hover:bg-secondary inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors"
+              className="text-foreground hover:bg-secondary inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors"
             >
-              <Trophy className="text-primary size-4" />
+              <Trophy className="text-brand size-4" />
               <span className="hidden sm:inline">Leaderboard</span>
             </Link>
             */}
           </div>
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <Button size="sm" render={<Link href="/playlists/new" />}>
               Add playlist
             </Button>

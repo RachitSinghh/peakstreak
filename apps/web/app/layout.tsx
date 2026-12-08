@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Inter, JetBrains_Mono } from "next/font/google"
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 
 import "@workspace/ui/globals.css"
@@ -9,6 +9,8 @@ import { cn } from "@workspace/ui/lib/utils"
 import { ThemeProvider } from "@/components/theme-provider"
 
 const fontSans = Inter({ subsets: ["latin"], variable: "--font-sans" })
+
+const fontDisplay = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" })
 
 const fontMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -52,15 +54,15 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    // Dark-only in v1 per DESIGN.md — the theme is a static class, no switcher.
     <html
       lang="en"
-      className={cn("dark antialiased", fontMono.variable, "font-sans", fontSans.variable)}
+      suppressHydrationWarning
+      className={cn("antialiased", fontMono.variable, fontDisplay.variable, "font-sans", fontSans.variable)}
     >
       <body>
         <ThemeProvider>
           {children}
-          <Toaster theme="dark" />
+          <Toaster />
         </ThemeProvider>
         <Analytics />
       </body>

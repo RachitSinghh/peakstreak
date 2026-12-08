@@ -40,7 +40,7 @@ export default async function AdminUsersPage({
           name="q"
           defaultValue={q ?? ""}
           placeholder="Search name or email"
-          className="border-border bg-background w-full max-w-sm rounded-lg border px-3 py-2 text-sm"
+          className="border-border bg-background w-full max-w-sm rounded-md border px-3 py-2 text-sm"
         />
       </form>
 
@@ -71,7 +71,7 @@ export default async function AdminUsersPage({
                       <Link href={`/admin/users/${u.id}`} className="hover:underline">
                         {u.label}
                         {u.role === "admin" ? (
-                          <span className="text-primary ml-1.5 text-[10px] uppercase">admin</span>
+                          <span className="text-brand ml-1.5 text-[10px] uppercase">admin</span>
                         ) : null}
                       </Link>
                     </td>
@@ -94,14 +94,14 @@ export default async function AdminUsersPage({
 
       <div className="flex justify-between text-sm">
         {pageNum > 1 ? (
-          <Link href={pageLink(pageNum - 1)} className="text-primary hover:underline">
+          <Link href={pageLink(pageNum - 1)} className="text-brand hover:underline">
             ← Prev
           </Link>
         ) : (
           <span />
         )}
         {to < total ? (
-          <Link href={pageLink(pageNum + 1)} className="text-primary hover:underline">
+          <Link href={pageLink(pageNum + 1)} className="text-brand hover:underline">
             Next →
           </Link>
         ) : (

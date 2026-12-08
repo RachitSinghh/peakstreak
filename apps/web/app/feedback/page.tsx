@@ -16,7 +16,7 @@ export default async function FeedbackPage() {
         href={signedIn ? "/dashboard" : "/"}
         className="mb-8 text-center text-base font-semibold tracking-tight"
       >
-        Peak<span className="text-primary">Streak</span>
+        Peak<span className="text-brand">Streak</span>
       </Link>
       <h1 className="mb-1 text-center text-xl font-semibold">Send feedback</h1>
       <p className="text-muted-foreground mb-6 text-center text-sm">

@@ -19,7 +19,7 @@ export default async function LeaderboardPage() {
     <div className="mx-auto flex max-w-3xl flex-col gap-6 py-2">
       <FadeUp>
         <div className="flex items-center gap-3">
-          <Trophy className="text-primary size-6" />
+          <Trophy className="text-brand size-6" />
           <div>
             <h1 className="text-xl font-semibold">Leaderboard</h1>
             <p className="text-muted-foreground text-sm">
@@ -33,7 +33,7 @@ export default async function LeaderboardPage() {
         <FadeUp delay={0.04}>
           <div className="border-border bg-card text-muted-foreground rounded-xl border border-dashed p-4 text-sm">
             You&apos;re currently hidden from the leaderboard.{" "}
-            <Link href="/settings" className="text-primary underline underline-offset-2">
+            <Link href="/settings" className="text-brand underline underline-offset-2">
               Turn it on in settings
             </Link>{" "}
             to appear here.

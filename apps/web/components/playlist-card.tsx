@@ -73,7 +73,7 @@ export function PlaylistCard(props: PlaylistCardProps) {
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay }}
       whileHover={reduce ? undefined : { y: -4 }}
       className={cn(
-        "border-border bg-card group hover:border-primary/40 flex flex-col overflow-hidden rounded-xl border transition-colors hover:shadow-[0_8px_30px_-12px_rgba(94,106,210,0.35)]",
+        "border-border bg-card group hover:border-primary/40 flex flex-col overflow-hidden rounded-xl border transition-colors hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)]",
         pending && "opacity-50",
       )}
     >
@@ -185,7 +185,7 @@ export function PlaylistCard(props: PlaylistCardProps) {
         <div>
           <div className="bg-secondary h-1.5 w-full overflow-hidden rounded-full">
             <motion.div
-              className="bg-primary h-full rounded-full"
+              className="bg-brand h-full rounded-full"
               initial={reduce ? false : { width: 0 }}
               animate={{ width: `${pct}%` }}
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: delay + 0.15 }}

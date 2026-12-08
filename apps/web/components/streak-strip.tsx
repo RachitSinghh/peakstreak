@@ -28,7 +28,7 @@ export function StreakStrip({ streak }: { streak: StreakSummary }) {
             <Flame
               className={cn(
                 "size-7",
-                streak.activeToday ? "fill-primary/30 text-primary" : "text-muted-foreground",
+                streak.activeToday ? "fill-primary/30 text-brand" : "text-muted-foreground",
               )}
             />
           </motion.div>
@@ -39,7 +39,7 @@ export function StreakStrip({ streak }: { streak: StreakSummary }) {
           </div>
           <div className="text-muted-foreground text-xs">
             day streak
-            {streak.activeToday && <span className="text-primary ml-1">· lit today</span>}
+            {streak.activeToday && <span className="text-brand ml-1">· lit today</span>}
           </div>
         </div>
       </div>
@@ -54,7 +54,7 @@ export function StreakStrip({ streak }: { streak: StreakSummary }) {
 
       <div className="flex items-center gap-2">
         <Snowflake
-          className={cn("size-4", streak.freezeAvailable ? "text-primary" : "text-muted-foreground")}
+          className={cn("size-4", streak.freezeAvailable ? "text-brand" : "text-muted-foreground")}
         />
         <span className="text-muted-foreground text-sm">
           {streak.freezeAvailable

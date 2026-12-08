@@ -21,13 +21,13 @@ export async function Testimonials() {
         {loop.map((t, i) => (
           <figure
             key={`${t.id}-${i}`}
-            className="border-border bg-card/60 flex w-80 shrink-0 flex-col justify-between gap-4 rounded-2xl border p-5"
+            className="border-border bg-card flex w-80 shrink-0 flex-col justify-between gap-4 rounded-xl border p-5"
           >
             <blockquote className="line-clamp-4 text-sm leading-relaxed">
               “{t.message}”
             </blockquote>
             <figcaption className="flex items-center gap-2.5">
-              <div className="bg-primary/15 text-primary grid size-8 shrink-0 place-items-center rounded-full text-xs font-semibold">
+              <div className="bg-primary/15 text-brand grid size-8 shrink-0 place-items-center rounded-full text-xs font-semibold">
                 {t.name.charAt(0).toUpperCase()}
               </div>
               <span className="text-sm font-medium">{t.name}</span>

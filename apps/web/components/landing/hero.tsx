@@ -8,17 +8,17 @@ import { PlanMeter } from "@/components/landing/plan-meter"
  * first paint and the LCP headline never waits for an animation library. The
  * headline uses a transform-only reveal so the browser paints it immediately.
  *
- * Server Component; only the interactive pieces (Ambient's cursor glow,
- * PlanMeter's count-up, LandingPaste) ship JS.
+ * Server Component; only the interactive pieces (PlanMeter's count-up,
+ * LandingPaste) ship JS.
  */
 export function Hero() {
   return (
     <section className="relative">
       <Ambient />
-      <div className="mx-auto flex max-w-5xl flex-col items-center px-4 pt-28 pb-16 text-center sm:pt-32 sm:pb-20">
+      <div className="mx-auto flex max-w-[1400px] flex-col items-center px-4 pt-28 pb-16 sm:px-6 text-center sm:pt-32 sm:pb-20">
         {/* One solid colour (DESIGN.md §3); the single lavender word is the
             page's one accent in the hero. No gradient-clip fill. */}
-        <h1 className="text-foreground max-w-4xl text-[2rem] leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl lg:whitespace-nowrap">
+        <h1 className="text-foreground max-w-[760px] text-[2.25rem] leading-[1.1] font-medium tracking-[-0.04em] text-balance sm:text-6xl">
           <span className="block overflow-hidden pb-1">
             <span
               className="ps-line-inner block"
@@ -32,7 +32,7 @@ export function Hero() {
               className="ps-line-inner block"
               style={{ "--ps-delay": "0.22s" } as React.CSSProperties}
             >
-              PeakStreak makes you <span className="text-primary">finish.</span>
+              PeakStreak makes you <span className="text-brand">finish.</span>
             </span>
           </span>
         </h1>

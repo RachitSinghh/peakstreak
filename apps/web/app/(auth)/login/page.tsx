@@ -23,7 +23,7 @@ export default async function LoginPage({
         Log in to keep your streak alive.
       </p>
       {reset && (
-        <p className="border-success/30 bg-success/10 text-success mb-6 rounded-lg border px-3 py-2 text-center text-sm">
+        <p className="border-success/30 bg-success/10 text-success mb-6 rounded-md border px-3 py-2 text-center text-sm">
           Password updated — log in with your new password.
         </p>
       )}

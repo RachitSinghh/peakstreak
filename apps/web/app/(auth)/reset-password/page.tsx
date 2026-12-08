@@ -18,7 +18,7 @@ export default async function ResetPasswordPage({
         <h1 className="mb-1 text-center text-xl font-semibold">Reset link needed</h1>
         <p className="text-muted-foreground mt-4 text-center text-sm">
           This page needs a valid reset link.{" "}
-          <Link href="/forgot-password" className="text-primary hover:underline">
+          <Link href="/forgot-password" className="text-brand hover:underline">
             Request a new one
           </Link>
           .

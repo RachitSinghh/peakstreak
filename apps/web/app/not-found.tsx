@@ -18,7 +18,7 @@ export default function NotFound() {
         <Wordmark className="text-base" />
       </Link>
 
-      <div className="border-border bg-card/60 relative mt-10 flex flex-col items-center overflow-hidden rounded-3xl border px-10 py-16 sm:px-16">
+      <div className="border-border bg-card relative mt-10 flex flex-col items-center overflow-hidden rounded-xl border px-10 py-16 sm:px-16">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"

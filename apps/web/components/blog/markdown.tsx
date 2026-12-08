@@ -43,7 +43,7 @@ export function Markdown({ children }: { children: string }) {
               return (
                 <Link
                   href={url}
-                  className="text-primary underline-offset-4 hover:underline"
+                  className="text-brand underline-offset-4 hover:underline"
                 >
                   {children}
                 </Link>
@@ -54,7 +54,7 @@ export function Markdown({ children }: { children: string }) {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary underline-offset-4 hover:underline"
+                className="text-brand underline-offset-4 hover:underline"
               >
                 {children}
               </a>

@@ -171,7 +171,7 @@ export function AddPlaylistFlow({ initialUrl }: { initialUrl?: string }) {
                 alt={preview.title}
                 width={128}
                 height={80}
-                className="h-20 w-32 shrink-0 rounded-lg object-cover"
+                className="h-20 w-32 shrink-0 rounded-md object-cover"
               />
             )}
             <div className="min-w-0">
@@ -218,9 +218,9 @@ export function AddPlaylistFlow({ initialUrl }: { initialUrl?: string }) {
                   type="button"
                   onClick={() => setPresetIndex(i)}
                   className={cn(
-                    "border-border rounded-lg border px-3 py-1.5 text-sm transition-colors",
+                    "border-border rounded-md border px-3 py-1.5 text-sm transition-colors",
                     presetIndex === i
-                      ? "border-primary bg-primary/10 text-foreground"
+                      ? "border-brand bg-primary/20 text-foreground"
                       : "text-muted-foreground hover:bg-secondary",
                   )}
                 >
@@ -231,9 +231,9 @@ export function AddPlaylistFlow({ initialUrl }: { initialUrl?: string }) {
                 type="button"
                 onClick={() => setPresetIndex("custom")}
                 className={cn(
-                  "border-border rounded-lg border px-3 py-1.5 text-sm transition-colors",
+                  "border-border rounded-md border px-3 py-1.5 text-sm transition-colors",
                   presetIndex === "custom"
-                    ? "border-primary bg-primary/10 text-foreground"
+                    ? "border-brand bg-primary/20 text-foreground"
                     : "text-muted-foreground hover:bg-secondary",
                 )}
               >
@@ -275,9 +275,9 @@ export function AddPlaylistFlow({ initialUrl }: { initialUrl?: string }) {
                   type="button"
                   onClick={() => setSpeed(s)}
                   className={cn(
-                    "border-border rounded-lg border px-3 py-1.5 font-mono text-sm transition-colors",
+                    "border-border rounded-md border px-3 py-1.5 font-mono text-sm transition-colors",
                     speed === s
-                      ? "border-primary bg-primary/10 text-foreground"
+                      ? "border-brand bg-primary/20 text-foreground"
                       : "text-muted-foreground hover:bg-secondary",
                   )}
                 >

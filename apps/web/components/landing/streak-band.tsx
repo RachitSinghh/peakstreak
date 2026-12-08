@@ -8,7 +8,7 @@ const FROZEN = 8 // the one day a weekly freeze covered
 export function StreakBand() {
   return (
     <section className="mx-auto max-w-5xl px-4 pb-20 sm:pb-28">
-      <div className="border-border bg-card/60 relative overflow-hidden rounded-3xl border p-8 sm:p-12">
+      <div className="border-border bg-card relative overflow-hidden rounded-xl border p-8 sm:p-12">
         {/* warm ember wash — the single non-lavender accent on the page */}
         <div
           aria-hidden
@@ -38,19 +38,19 @@ export function StreakBand() {
               return (
                 <div
                   key={i}
-                  className="ps-pop grid size-9 place-items-center rounded-lg border"
+                  className="ps-pop grid size-9 place-items-center rounded-md border"
                   style={
                     {
                       ["--ps-delay"]: `${i * 0.06}s`,
-                      borderColor: frozen ? "rgba(94,106,210,0.4)" : "rgba(240,136,62,0.35)",
+                      borderColor: frozen ? "color-mix(in oklab, var(--chart-2) 40%, transparent)" : "rgba(240,136,62,0.35)",
                       background: frozen
-                        ? "rgba(94,106,210,0.14)"
+                        ? "color-mix(in oklab, var(--chart-2) 14%, transparent)"
                         : "linear-gradient(160deg, rgba(240,136,62,0.22), rgba(212,167,44,0.12))",
                     } as React.CSSProperties
                   }
                 >
                   {frozen ? (
-                    <Snowflake className="size-4" style={{ color: "#8b95e8" }} />
+                    <Snowflake className="size-4" style={{ color: "var(--chart-2)" }} />
                   ) : (
                     <span
                       className="ps-flicker block"

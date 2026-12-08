@@ -72,11 +72,11 @@ export default async function BlogIndexPage() {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="ps-reveal group border-border bg-card/40 hover:bg-card/70 hover:border-primary/40 relative block rounded-2xl border p-6 transition-colors"
+              className="ps-reveal group border-border bg-card hover:bg-secondary hover:border-primary/40 relative block rounded-xl border p-6 transition-colors"
               style={{ "--ps-delay": `${Math.min(i, 6) * 0.06}s` } as React.CSSProperties}
             >
               <div className="text-muted-foreground mb-3 flex items-center gap-2 font-mono text-[11px] tracking-wide">
-                <span className="text-primary uppercase">{post.frontmatter.intent}</span>
+                <span className="text-brand uppercase">{post.frontmatter.intent}</span>
                 <span aria-hidden>·</span>
                 <span>{post.readingMinutes} min read</span>
                 {post.frontmatter.status === "draft" && (
@@ -94,7 +94,7 @@ export default async function BlogIndexPage() {
               <p className="text-muted-foreground mt-2 text-sm leading-6">
                 {post.frontmatter.description}
               </p>
-              <span className="text-primary mt-4 inline-flex items-center gap-1 text-sm font-medium">
+              <span className="text-brand mt-4 inline-flex items-center gap-1 text-sm font-medium">
                 Read
                 <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
@@ -103,13 +103,13 @@ export default async function BlogIndexPage() {
         </Reveal>
 
         <Reveal as="section" className="mt-16">
-          <div className="border-border bg-card/60 flex flex-col items-center gap-5 rounded-3xl border px-6 py-12 text-center">
+          <div className="border-border bg-card flex flex-col items-center gap-5 rounded-xl border px-6 py-12 text-center">
             <h2 className="ps-reveal max-w-md text-xl font-semibold tracking-tight text-balance sm:text-2xl">
               Stop saving playlists. Start finishing them.
             </h2>
             <Link
               href="/"
-              className="ps-reveal bg-primary text-primary-foreground inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium hover:opacity-90"
+              className="ps-reveal bg-primary text-primary-foreground inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-sm font-medium hover:opacity-90"
             >
               Paste a playlist
               <ArrowRight className="size-4" />
