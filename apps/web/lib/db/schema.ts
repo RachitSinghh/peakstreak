@@ -167,6 +167,7 @@ export const playlistShareLinks = pgTable("playlist_share_links", {
     .unique()
     .references(() => playlists.id, { onDelete: "cascade" }),
   alias: text("alias").notNull().unique(),
+  shortUrl: text("short_url"),
   ...timestamps,
 })
 

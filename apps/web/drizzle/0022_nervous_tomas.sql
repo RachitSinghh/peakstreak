@@ -1,0 +1,1 @@
+ALTER TABLE "playlist_share_links" ADD COLUMN "short_url" text;

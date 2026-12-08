@@ -14,7 +14,7 @@ import { clonePlaylistRow, upsertEnrollment } from "@/lib/playlist-clone"
 import { fetchVideosByIds } from "@/lib/youtube/client"
 import { createCustomPlaylist, getOrSyncPlaylist } from "@/lib/youtube/cache"
 import { parsePlaylistInput, parseVideoInput } from "@/lib/youtube/url"
-import { generateAlias, resolveAlias, shareUrl } from "@/lib/playlist-share"
+import { generateAlias, resolveAlias, shareUrlFor } from "@/lib/playlist-share"
 
 const enrollSchema = z.object({
   url: z.string().min(1),
@@ -350,9 +350,9 @@ export async function createShareLink(playlistId: string): Promise<ShareState> {
 
   const existing = await db.query.playlistShareLinks.findFirst({
     where: eq(schema.playlistShareLinks.playlistId, playlistId),
-    columns: { alias: true },
+    columns: { id: true, alias: true, shortUrl: true },
   })
-  if (existing) return { url: shareUrl(existing.alias) }
+  if (existing) return { url: await shareUrlFor(existing) }
 
   for (let attempt = 0; attempt < 3; attempt++) {
     const alias = await generateAlias(playlist.title)
@@ -360,16 +360,20 @@ export async function createShareLink(playlistId: string): Promise<ShareState> {
       const [row] = await db
         .insert(schema.playlistShareLinks)
         .values({ playlistId, alias })
-        .returning({ alias: schema.playlistShareLinks.alias })
-      return { url: shareUrl(row!.alias) }
+        .returning({
+          id: schema.playlistShareLinks.id,
+          alias: schema.playlistShareLinks.alias,
+          shortUrl: schema.playlistShareLinks.shortUrl,
+        })
+      return { url: await shareUrlFor(row!) }
     } catch {
       // Unique violation: another request either created this playlist's link
       // (use it) or grabbed our alias (loop for a new suffix).
       const now = await db.query.playlistShareLinks.findFirst({
         where: eq(schema.playlistShareLinks.playlistId, playlistId),
-        columns: { alias: true },
+        columns: { id: true, alias: true, shortUrl: true },
       })
-      if (now) return { url: shareUrl(now.alias) }
+      if (now) return { url: await shareUrlFor(now) }
     }
   }
   return { error: "Could not create a share link. Please try again." }
