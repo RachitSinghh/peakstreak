@@ -5,6 +5,7 @@ import { useEffect, useState } from "react"
 
 import { Button } from "@workspace/ui/components/button"
 
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Wordmark } from "@/components/wordmark"
 
 /**
@@ -33,6 +34,7 @@ export function SiteHeader() {
           <Wordmark className="text-base" />
         </Link>
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Button variant="ghost" render={<Link href="/login" />}>
             Log in
           </Button>

@@ -40,7 +40,7 @@ const BREAK_QUOTES = [
 ]
 
 const PHASE_META = {
-  work: { label: "Focus", tint: "text-primary", dot: "bg-primary" },
+  work: { label: "Focus", tint: "text-brand", dot: "bg-primary" },
   short_break: { label: "Break earned 🎉", tint: "text-success", dot: "bg-success" },
   long_break: { label: "Long break 🎉", tint: "text-success", dot: "bg-success" },
   idle: { label: "Pomodoro", tint: "text-muted-foreground", dot: "bg-muted-foreground" },
@@ -89,7 +89,7 @@ export function PomodoroWidget() {
         className="border-border bg-background text-foreground hover:bg-muted fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full border py-2 pr-3 pl-2.5 text-sm font-medium shadow-lg transition-colors"
         aria-label="Open Pomodoro timer"
       >
-        <TimerIcon className="text-primary size-4" />
+        <TimerIcon className="text-brand size-4" />
         Pomodoro
       </button>
     )

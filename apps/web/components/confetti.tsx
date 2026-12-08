@@ -1,6 +1,6 @@
 "use client"
 
-const COLORS = ["#5e6ad2", "#828fff", "#27a644", "#d4a72c", "#f7f8f8"]
+const COLORS = ["#c6fe1e", "#2563eb", "#7c3aed", "#84cc16", "#d4a72c"]
 const PIECES = 60
 
 // Deterministic layout (no Math.random) — safe to compute during render

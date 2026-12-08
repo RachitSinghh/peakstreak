@@ -42,7 +42,7 @@ export function BlogEditor({ initial }: { initial: Initial }) {
     })
   }
 
-  const input = "border-border bg-background w-full rounded-lg border px-3 py-2 text-sm"
+  const input = "border-border bg-background w-full rounded-md border px-3 py-2 text-sm"
 
   return (
     <div className="space-y-6">
@@ -53,7 +53,7 @@ export function BlogEditor({ initial }: { initial: Initial }) {
             <button
               onClick={remove}
               disabled={pending}
-              className="border-border rounded-lg border px-4 py-2 text-sm hover:bg-secondary"
+              className="border-border rounded-md border px-4 py-2 text-sm hover:bg-secondary"
             >
               Delete
             </button>
@@ -61,14 +61,14 @@ export function BlogEditor({ initial }: { initial: Initial }) {
           <button
             onClick={save}
             disabled={pending}
-            className="bg-primary text-primary-foreground rounded-lg px-4 py-2 text-sm font-medium hover:opacity-90 disabled:opacity-50"
+            className="bg-primary text-primary-foreground rounded-md px-4 py-2 text-sm font-medium hover:opacity-90 disabled:opacity-50"
           >
             {pending ? "Saving…" : "Save"}
           </button>
         </div>
       </div>
 
-      {error ? <p className="text-sm text-red-400">{error}</p> : null}
+      {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="space-y-1">
@@ -149,7 +149,7 @@ export function BlogEditor({ initial }: { initial: Initial }) {
         </div>
         <div className="space-y-1">
           <span className="text-muted-foreground text-xs">Preview</span>
-          <div className="border-border min-h-[420px] rounded-lg border p-4">
+          <div className="border-border min-h-[420px] rounded-md border p-4">
             <Markdown>{f.content || "_Nothing to preview yet._"}</Markdown>
           </div>
         </div>

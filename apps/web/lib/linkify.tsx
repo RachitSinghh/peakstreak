@@ -26,7 +26,7 @@ export function linkify(text: string): ReactNode[] {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-primary break-all underline underline-offset-2 hover:text-primary/80"
+        className="text-brand break-all underline underline-offset-2 hover:text-brand/80"
       >
         {shortenUrl(url)}
       </a>,

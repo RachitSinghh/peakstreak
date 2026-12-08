@@ -60,7 +60,7 @@ export function Faq() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <h2 className="ps-reveal text-center text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+      <h2 className="ps-reveal text-center text-3xl font-medium tracking-[-0.04em] text-balance sm:text-4xl">
         Questions people ask before pasting a link
       </h2>
       <div className="ps-reveal mt-10" style={{ "--ps-delay": "0.1s" } as React.CSSProperties}>

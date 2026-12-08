@@ -17,7 +17,7 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#010102",
+          background: "#0e0d0d",
           padding: "72px",
           fontFamily: "sans-serif",
         }}
@@ -31,11 +31,11 @@ export default function OpengraphImage() {
             width: "520px",
             height: "520px",
             borderRadius: "9999px",
-            background: "radial-gradient(circle, rgba(94,106,210,0.35), transparent 62%)",
+            background: "radial-gradient(circle, rgba(198,254,30,0.25), transparent 62%)",
           }}
         />
-        <div style={{ display: "flex", fontSize: 30, fontWeight: 600, color: "#f7f8f8" }}>
-          Peak<span style={{ color: "#8b95e8" }}>Streak</span>
+        <div style={{ display: "flex", fontSize: 30, fontWeight: 600, color: "#fafafa" }}>
+          Peak<span style={{ color: "#c6fe1e" }}>Streak</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
           <div
@@ -46,12 +46,12 @@ export default function OpengraphImage() {
               fontWeight: 600,
               lineHeight: 1.05,
               letterSpacing: "-0.02em",
-              color: "#f7f8f8",
+              color: "#fafafa",
               maxWidth: "900px",
             }}
           >
             <span>YouTube keeps you watching. PeakStreak makes you&nbsp;</span>
-            <span style={{ color: "#8b95e8" }}>finish.</span>
+            <span style={{ color: "#c6fe1e" }}>finish.</span>
           </div>
           <div style={{ fontSize: 30, color: "#8a8f98", maxWidth: "820px" }}>
             Paste a YouTube playlist. See exactly how long it takes. Actually finish it.

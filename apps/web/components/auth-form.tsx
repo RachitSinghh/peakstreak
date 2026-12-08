@@ -126,7 +126,7 @@ export function AuthForm({
         {mode === "login" ? (
           <>
             No account yet?{" "}
-            <Link href={`/signup?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="text-primary hover:underline">
+            <Link href={`/signup?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="text-brand hover:underline">
               Sign up
             </Link>
             <span className="mx-1.5">·</span>
@@ -137,7 +137,7 @@ export function AuthForm({
         ) : (
           <>
             Already have an account?{" "}
-            <Link href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="text-primary hover:underline">
+            <Link href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="text-brand hover:underline">
               Log in
             </Link>
           </>

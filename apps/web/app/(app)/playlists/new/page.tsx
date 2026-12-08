@@ -23,7 +23,7 @@ export default async function NewPlaylistPage({
       <AddPlaylistFlow initialUrl={url} />
       <p className="text-muted-foreground mx-auto mt-6 max-w-2xl text-center text-sm">
         No single playlist for your topic?{" "}
-        <Link href="/playlists/new/custom" className="text-primary underline-offset-4 hover:underline">
+        <Link href="/playlists/new/custom" className="text-brand underline-offset-4 hover:underline">
           Build a custom one from individual videos
         </Link>
       </p>

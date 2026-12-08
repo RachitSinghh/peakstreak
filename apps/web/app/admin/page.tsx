@@ -25,7 +25,7 @@ export default async function AdminAnalyticsPage() {
             href="https://vercel.com/dashboard"
             target="_blank"
             rel="noreferrer"
-            className="text-primary underline underline-offset-2"
+            className="text-brand underline underline-offset-2"
           >
             Vercel Analytics
           </a>{" "}
@@ -87,7 +87,7 @@ function FunnelStep({
 }) {
   const max = Math.max(1, ...days.map((d) => d.n))
   return (
-    <div className="border-border rounded-lg border p-4">
+    <div className="border-border rounded-md border p-4">
       <div className="flex items-baseline justify-between">
         <span className="text-muted-foreground text-sm">{label}</span>
         <span className="text-muted-foreground text-xs tabular-nums">{pct}%</span>
@@ -98,7 +98,7 @@ function FunnelStep({
         {days.map((d) => (
           <div
             key={d.day}
-            className={`flex-1 rounded-sm ${d.n ? "bg-primary/70" : "bg-secondary"}`}
+            className={`flex-1 rounded-sm ${d.n ? "bg-brand/70" : "bg-secondary"}`}
             style={{ height: d.n ? `${(d.n / max) * 100}%` : 2, minHeight: 2 }}
             title={`${d.day}: ${d.n}`}
           />

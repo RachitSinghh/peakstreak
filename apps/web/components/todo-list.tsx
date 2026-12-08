@@ -278,7 +278,7 @@ function TodoRow({
 
   return (
     <>
-      <div className="border-border hover:bg-muted/50 flex items-center gap-2.5 rounded-lg border px-2.5 py-2 transition-colors">
+      <div className="border-border hover:bg-muted/50 flex items-center gap-2.5 rounded-md border px-2.5 py-2 transition-colors">
         {dragHandle}
         <button onClick={onToggle} aria-label={todo.completed ? "Mark incomplete" : "Mark done"}>
           {todo.completed ? (
@@ -294,7 +294,7 @@ function TodoRow({
               todo.completed && "text-muted-foreground line-through",
             )}
           >
-            {todo.sourceType === "video" && <Film className="mr-1 inline size-3.5 text-red-500" />}
+            {todo.sourceType === "video" && <Film className="mr-1 inline size-3.5 text-destructive" />}
             {todo.title}
           </p>
           {todo.description && (
@@ -584,7 +584,7 @@ function VideoPickerDialog({
                       <div key={p.enrollmentId} className="mb-2">
                         <button
                           onClick={() => togglePlaylist(p.enrollmentId)}
-                          className="hover:bg-muted flex w-full items-center gap-1.5 rounded-lg px-1 py-1.5 text-left transition-colors"
+                          className="hover:bg-muted flex w-full items-center gap-1.5 rounded-md px-1 py-1.5 text-left transition-colors"
                         >
                           <motion.span
                             animate={{ rotate: isOpen ? 90 : 0 }}
@@ -614,7 +614,7 @@ function VideoPickerDialog({
                                   <li key={v.videoId}>
                                     <button
                                       onClick={() => pickExisting(p, v)}
-                                      className="hover:bg-muted flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm transition-colors"
+                                      className="hover:bg-muted flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors"
                                     >
                                       <Film className="text-muted-foreground size-3.5 shrink-0" />
                                       <span className="min-w-0 flex-1 truncate">{v.title}</span>

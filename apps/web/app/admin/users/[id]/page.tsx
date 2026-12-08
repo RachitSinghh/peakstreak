@@ -33,12 +33,12 @@ export default async function AdminUserDetailPage({
       <div className="flex flex-wrap items-baseline gap-3">
         <h1 className="text-2xl font-semibold">{u.label}</h1>
         {u.role === "admin" ? (
-          <span className="text-primary text-xs uppercase">admin</span>
+          <span className="text-brand text-xs uppercase">admin</span>
         ) : null}
         {u.username ? (
           <Link
             href={`/u/${u.username}`}
-            className="text-primary text-sm hover:underline"
+            className="text-brand text-sm hover:underline"
             target="_blank"
           >
             View profile →

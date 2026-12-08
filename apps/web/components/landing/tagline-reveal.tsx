@@ -9,7 +9,7 @@ type Tone = "dim" | "bright" | "accent"
 const LIT: Record<Tone, string> = {
   dim: "text-muted-foreground",
   bright: "text-foreground",
-  accent: "text-primary",
+  accent: "text-brand",
 }
 const TOKENS: { w: string; tone: Tone; br?: boolean }[] = [
   { w: "Every", tone: "dim" },
@@ -74,11 +74,11 @@ export function TaglineReveal() {
       <div
         aria-hidden
         className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[26rem] w-[38rem] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full blur-[120px]"
-        style={{ background: "radial-gradient(circle, rgba(94,106,210,0.14), transparent 65%)" }}
+        style={{ background: "radial-gradient(circle, color-mix(in oklab, var(--primary) 14%, transparent), transparent 65%)" }}
       />
       <p
         ref={ref}
-        className="mx-auto max-w-[680px] text-center text-4xl leading-[1.2] font-semibold tracking-tight text-balance sm:text-5xl"
+        className="mx-auto max-w-[680px] text-center text-4xl leading-[1.2] font-medium tracking-[-0.04em] text-balance sm:text-5xl"
       >
         {TOKENS.map((t, i) => (
           <span key={i}>

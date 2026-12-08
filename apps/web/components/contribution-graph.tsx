@@ -36,9 +36,9 @@ export function ContributionGraph({ days, today }: { days: GraphDay[]; today: st
     }
     const count = day?.videosCompleted ?? 0
     if (count === 0) return "bg-secondary"
-    if (count === 1) return "bg-primary/35"
-    if (count <= 3) return "bg-primary/65"
-    return "bg-primary"
+    if (count === 1) return "bg-brand/35"
+    if (count <= 3) return "bg-brand/65"
+    return "bg-brand"
   }
 
   function tooltip(date: string): string {
@@ -58,9 +58,9 @@ export function ContributionGraph({ days, today }: { days: GraphDay[]; today: st
         <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
           Less
           <span className="bg-secondary inline-block size-2.5 rounded-[3px]" />
-          <span className="bg-primary/35 inline-block size-2.5 rounded-[3px]" />
-          <span className="bg-primary/65 inline-block size-2.5 rounded-[3px]" />
-          <span className="bg-primary inline-block size-2.5 rounded-[3px]" />
+          <span className="bg-brand/35 inline-block size-2.5 rounded-[3px]" />
+          <span className="bg-brand/65 inline-block size-2.5 rounded-[3px]" />
+          <span className="bg-brand inline-block size-2.5 rounded-[3px]" />
           More
           <span className="ml-2 inline-block size-2.5 rounded-[3px] bg-sky-500/20 ring-1 ring-sky-400/70 ring-inset" />
           Frozen

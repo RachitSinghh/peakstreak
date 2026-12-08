@@ -27,7 +27,7 @@ export function DailyBarChart({
         <div key={d.day} className="flex flex-1 flex-col items-center gap-1">
           <span className="text-muted-foreground text-[10px]">{d.n || ""}</span>
           <div
-            className="bg-primary/70 w-full rounded-sm"
+            className="bg-brand/70 w-full rounded-sm"
             style={{ height: `${(d.n / peak) * 72}px`, minHeight: d.n ? 3 : 0 }}
             title={`${d.day}: ${d.n}`}
           />

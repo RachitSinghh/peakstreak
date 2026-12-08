@@ -52,7 +52,7 @@ export default async function PlaylistNotesPage({
               <h2 className="mb-3 text-sm font-semibold">
                 <Link
                   href={`/playlists/${enrollmentId}/watch/${group.videoId}`}
-                  className="hover:text-primary"
+                  className="hover:text-brand"
                 >
                   {group.position + 1}. {group.videoTitle}
                 </Link>

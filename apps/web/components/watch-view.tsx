@@ -705,7 +705,7 @@ export function WatchView({
           aria-label="Watch progress"
         >
           <motion.div
-            className={cn("h-full rounded-full", isCompleted ? "bg-success" : "bg-primary")}
+            className={cn("h-full rounded-full", isCompleted ? "bg-success" : "bg-brand")}
             initial={false}
             animate={{ width: `${watchedPct}%` }}
             transition={{ type: "spring", stiffness: 90, damping: 20 }}

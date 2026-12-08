@@ -192,7 +192,7 @@ export function NotesPanel({
               type="button"
               onClick={() => setDraftTimestamp(null)}
               title="Remove the timestamp — save as an untimed note"
-              className="text-primary border-primary/40 bg-primary/10 hover:bg-primary/15 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-xs transition-colors"
+              className="text-brand border-primary/40 bg-primary/10 hover:bg-primary/15 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-xs transition-colors"
             >
               <Clock className="size-3" />
               {formatClock(draftTimestamp)}
@@ -246,7 +246,7 @@ export function NotesPanel({
                       type="button"
                       onClick={() => onSeek(entry.timestampSeconds!)}
                       title={`Jump to ${formatClock(entry.timestampSeconds)}`}
-                      className="text-muted-foreground hover:text-primary hover:border-primary/40 border-border bg-secondary/60 mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-xs transition-colors"
+                      className="text-muted-foreground hover:text-brand hover:border-primary/40 border-border bg-secondary/60 mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-xs transition-colors"
                     >
                       <Play className="size-2.5 fill-current" />
                       {formatClock(entry.timestampSeconds)}

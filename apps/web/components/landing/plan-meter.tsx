@@ -113,7 +113,7 @@ export function PlanMeter() {
 
   return (
     <div ref={root} className="w-full max-w-xl">
-      <div className="pm-card border-border bg-card/70 relative rounded-2xl border p-5 backdrop-blur-sm sm:p-6">
+      <div className="pm-card border-border bg-card/70 relative rounded-xl border p-5 backdrop-blur-sm sm:p-6">
         <div className="pm-head flex items-baseline justify-between gap-3">
           <div className="min-w-0">
             <p className="text-foreground truncate text-sm font-semibold">
@@ -133,7 +133,7 @@ export function PlanMeter() {
                 className="pm-fill h-full origin-left rounded-full"
                 style={{
                   transform: "scaleX(0)",
-                  background: "linear-gradient(90deg, #5e6ad2, #8b95e8)",
+                  background: "linear-gradient(90deg, var(--primary), var(--success))",
                 }}
               />
             </div>
@@ -156,7 +156,7 @@ export function PlanMeter() {
             {/* finish flag */}
             <div className="pm-flag absolute top-1/2 right-0 flex -translate-y-1/2 items-center gap-1">
               <span className="border-border bg-popover text-foreground flex items-center gap-1 rounded-md border px-1.5 py-0.5 font-mono text-[10px] whitespace-nowrap shadow-sm">
-                <Flag className="text-primary size-2.5" />
+                <Flag className="text-brand size-2.5" />
                 {FINISH_LABEL}
               </span>
             </div>

@@ -20,7 +20,7 @@ export function ForgotPasswordForm() {
     return (
       <p className="text-muted-foreground mt-4 text-center text-sm">
         If an account exists for that address, a reset link is on its way.{" "}
-        <Link href="/login" className="text-primary hover:underline">
+        <Link href="/login" className="text-brand hover:underline">
           Back to login
         </Link>
       </p>

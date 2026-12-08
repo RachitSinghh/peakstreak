@@ -47,9 +47,9 @@ export function LeaderboardTable({ rows }: { rows: LeaderboardRow[] }) {
             type="button"
             onClick={() => setMetric(m.key)}
             className={cn(
-              "border-border rounded-lg border px-3 py-1.5 text-sm transition-colors",
+              "border-border rounded-md border px-3 py-1.5 text-sm transition-colors",
               metric === m.key
-                ? "border-primary bg-primary/10 text-foreground"
+                ? "border-brand bg-primary/20 text-foreground"
                 : "text-muted-foreground hover:bg-secondary",
             )}
           >
@@ -94,7 +94,7 @@ export function LeaderboardTable({ rows }: { rows: LeaderboardRow[] }) {
                   <td className="px-4 py-3">
                     <span className="font-medium">{row.displayName}</span>
                     {row.isCurrentUser && (
-                      <span className="bg-primary/15 text-primary ml-2 rounded px-1.5 py-0.5 text-xs">
+                      <span className="bg-primary/15 text-brand ml-2 rounded px-1.5 py-0.5 text-xs">
                         You
                       </span>
                     )}

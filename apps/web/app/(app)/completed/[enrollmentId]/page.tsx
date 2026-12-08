@@ -105,7 +105,7 @@ export default async function CompletedPage({
     <div className="mx-auto flex max-w-xl flex-col items-center gap-8 py-16 text-center">
       <Confetti />
       <div>
-        <p className="text-primary text-sm font-medium">Playlist complete</p>
+        <p className="text-brand text-sm font-medium">Playlist complete</p>
         <h1 className="mt-2 text-2xl font-semibold text-balance">{playlist.title}</h1>
         <p className="text-muted-foreground mt-2 text-sm">
           Started {prettyDate(startDate)} · finished {prettyDate(endDate)}

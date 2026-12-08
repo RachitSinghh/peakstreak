@@ -35,7 +35,7 @@ export function UserMenu({
           <AvatarFallback>{initial}</AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
+      <DropdownMenuContent align="end" sideOffset={12} className="w-56">
         {/* Base UI's GroupLabel throws unless it's inside a Group. */}
         <DropdownMenuGroup>
           <DropdownMenuLabel className="font-normal">

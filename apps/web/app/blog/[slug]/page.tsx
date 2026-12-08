@@ -115,7 +115,7 @@ export default async function BlogPostPage({
         <article>
           <header className="mb-10">
             <div className="text-muted-foreground mb-4 flex items-center gap-2 font-mono text-[11px] tracking-wide">
-              <span className="text-primary uppercase">{intent}</span>
+              <span className="text-brand uppercase">{intent}</span>
               <span aria-hidden>·</span>
               <time dateTime={publishedAt.toISOString()}>
                 {publishedAt.toLocaleDateString("en-US", {
@@ -157,13 +157,13 @@ export default async function BlogPostPage({
           <Markdown>{post.content}</Markdown>
         </article>
 
-        <div className="border-border bg-card/60 mt-16 flex flex-col items-center gap-5 rounded-3xl border px-6 py-12 text-center">
+        <div className="border-border bg-card mt-16 flex flex-col items-center gap-5 rounded-xl border px-6 py-12 text-center">
           <h2 className="max-w-md text-xl font-semibold tracking-tight text-balance sm:text-2xl">
             Turn this into a plan you finish.
           </h2>
           <Link
             href="/"
-            className="bg-primary text-primary-foreground inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium hover:opacity-90"
+            className="bg-primary text-primary-foreground inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-sm font-medium hover:opacity-90"
           >
             Paste your playlist
             <ArrowRight className="size-4" />

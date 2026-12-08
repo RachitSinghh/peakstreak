@@ -192,7 +192,7 @@ export function SettingsForm(props: {
             <p
               className={cn(
                 "text-xs",
-                activeCheck.status === "available" ? "text-emerald-500" : "text-destructive",
+                activeCheck.status === "available" ? "text-success" : "text-destructive",
               )}
             >
               {activeCheck.message}

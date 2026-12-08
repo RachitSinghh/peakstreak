@@ -10,9 +10,7 @@ export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cn("font-bold tracking-[0.2em] uppercase", className)}>
       <span className="text-foreground">Peak</span>
-      <span className="from-primary via-[#9aa2ee] to-primary bg-gradient-to-r bg-clip-text text-transparent">
-        Streak
-      </span>
+      <span className="text-brand">Streak</span>
     </span>
   )
 }

@@ -25,13 +25,13 @@ export function AdminNav() {
           <Link
             key={href}
             href={href}
-            className={`inline-flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${
+            className={`inline-flex items-center gap-2 rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
               active
                 ? "bg-secondary text-foreground"
                 : "text-muted-foreground hover:bg-secondary hover:text-foreground"
             }`}
           >
-            <Icon className={`size-4 ${active ? "text-primary" : ""}`} />
+            <Icon className={`size-4 ${active ? "text-brand" : ""}`} />
             {label}
           </Link>
         )

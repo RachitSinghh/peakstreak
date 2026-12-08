@@ -9,7 +9,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       />
       <div className="relative w-full max-w-sm">
         <Link href="/" className="mb-8 block text-center text-lg font-semibold tracking-tight">
-          Peak<span className="text-primary">Streak</span>
+          Peak<span className="text-brand">Streak</span>
         </Link>
         <div className="bg-card border-border rounded-xl border p-6">{children}</div>
       </div>
