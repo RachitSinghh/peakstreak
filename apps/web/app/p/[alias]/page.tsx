@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
+import { ShieldCheck } from "lucide-react"
 
 import { Button } from "@workspace/ui/components/button"
 
@@ -33,7 +34,7 @@ export default async function SharedPlaylistPage({ params }: Props) {
 
   if (!playlist) {
     return (
-      <div className="mx-auto max-w-md px-4 py-16 text-center">
+      <div className="mx-auto flex min-h-svh max-w-md flex-col items-center justify-center px-4 py-10 text-center">
         <h1 className="mb-2 text-xl font-semibold">This link is no longer valid</h1>
         <p className="text-muted-foreground mb-6 text-sm">
           The playlist may have been deleted or the link is incorrect.
@@ -46,23 +47,23 @@ export default async function SharedPlaylistPage({ params }: Props) {
   }
 
   return (
-    <div className="mx-auto max-w-md px-4 py-10">
-      <div className="border-border overflow-hidden rounded-xl border">
+    <div className="mx-auto flex min-h-svh w-full max-w-xl items-center justify-center px-4 py-10">
+      <div className="border-border w-full overflow-hidden rounded-xl border">
         {playlist.thumbnailUrl && (
           <div className="relative aspect-video w-full bg-black">
             <Image
               src={playlist.thumbnailUrl}
               alt=""
               fill
-              sizes="(min-width: 640px) 28rem, 100vw"
+              sizes="(min-width: 640px) 36rem, 100vw"
               className="object-cover"
             />
           </div>
         )}
-        <div className="flex flex-col gap-4 p-5">
+        <div className="flex flex-col gap-5 p-6">
           <div>
             <p className="text-muted-foreground text-xs">Shared playlist</p>
-            <h1 className="text-lg font-semibold">{playlist.title}</h1>
+            <h1 className="text-xl font-semibold">{playlist.title}</h1>
             <p className="text-muted-foreground mt-1 text-sm">
               {playlist.videoCount} {playlist.videoCount === 1 ? "video" : "videos"}
               {playlist.totalDurationSeconds > 0 &&
@@ -72,12 +73,18 @@ export default async function SharedPlaylistPage({ params }: Props) {
           {session?.user ? (
             <SaveSharedButton alias={alias} />
           ) : (
-            <Button
-              className="w-full"
-              render={<Link href={`/login?callbackUrl=${encodeURIComponent(`/p/${alias}`)}`} />}
-            >
-              Log in to save
-            </Button>
+            <div className="flex flex-col gap-3">
+              <Button
+                className="w-full"
+                render={<Link href={`/login?callbackUrl=${encodeURIComponent(`/p/${alias}`)}`} />}
+              >
+                Log in to save
+              </Button>
+              <p className="text-muted-foreground flex items-center justify-center gap-1.5 text-center text-xs">
+                <ShieldCheck className="text-brand size-3.5 shrink-0" />
+                Free forever, no card. You get your own copy to edit.
+              </p>
+            </div>
           )}
         </div>
       </div>
