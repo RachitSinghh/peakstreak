@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm"
 import { db, schema } from "@/lib/db"
 import { env } from "@/lib/env"
 import { ALIAS_MAX, randomSuffix, slugify } from "@/lib/slug"
+import { shortenUrl } from "@/lib/tinyurl"
 
 /**
  * A unique alias from the title. Retries with a random suffix on collision;
@@ -22,6 +23,22 @@ export async function generateAlias(title: string): Promise<string> {
 /** Absolute share URL for an alias. */
 export function shareUrl(alias: string): string {
   return `${env().NEXT_PUBLIC_APP_URL.replace(/\/$/, "")}/p/${alias}`
+}
+
+export async function shareUrlFor(link: {
+  id: string
+  alias: string
+  shortUrl: string | null
+}): Promise<string> {
+  if (link.shortUrl) return link.shortUrl
+  const longUrl = shareUrl(link.alias)
+  const shortUrl = await shortenUrl(longUrl)
+  if (!shortUrl) return longUrl
+  await db
+    .update(schema.playlistShareLinks)
+    .set({ shortUrl })
+    .where(eq(schema.playlistShareLinks.id, link.id))
+  return shortUrl
 }
 
 /**
