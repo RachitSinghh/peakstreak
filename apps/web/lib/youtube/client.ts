@@ -149,6 +149,13 @@ async function fetchVideoMetaMap(
   return { meta, apiCallCount }
 }
 
+export async function fetchVideoDescription(videoId: string): Promise<string | null> {
+  const data = (await ytFetch("videos", { part: "snippet", id: videoId })) as {
+    items?: Array<{ snippet?: { description?: string } }>
+  }
+  return data.items?.[0]?.snippet?.description ?? null
+}
+
 /**
  * Fetch metadata for a hand-picked set of video IDs, in caller order, skipping
  * unavailable ones. Positions are re-packed. Powers custom playlists (PS-18).
