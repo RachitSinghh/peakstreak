@@ -47,6 +47,9 @@ const envSchema = z.object({
   // as Google OAuth. Use the REST URL/TOKEN, NOT the redis:// connection string.
   UPSTASH_REDIS_REST_URL: z.string().url().optional(),
   UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
+
+  GROQ_API_KEY: z.string().optional(),
+  GROQ_MODEL: z.string().default("openai/gpt-oss-20b"),
 })
 
 export type Env = z.infer<typeof envSchema>

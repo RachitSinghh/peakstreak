@@ -137,6 +137,7 @@ export const videos = pgTable("videos", {
   isAvailable: boolean("is_available").notNull().default(true),
   // False when the owner disabled embedding (YouTube status.embeddable).
   isEmbeddable: boolean("is_embeddable").notNull().default(true),
+  links: jsonb("links").$type<{ url: string; label: string }[]>(),
   ...timestamps,
 })
 

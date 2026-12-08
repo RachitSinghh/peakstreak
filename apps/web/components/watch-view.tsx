@@ -3,7 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import {
   ArrowLeft,
@@ -97,6 +97,7 @@ export function WatchView({
   resumePositionSeconds,
   isCustom = false,
   task = null,
+  links = null,
 }: {
   enrollmentId: string
   playlistId: string
@@ -107,6 +108,7 @@ export function WatchView({
   resumePositionSeconds: number
   isCustom?: boolean
   task?: { id: string; estimatedDurationMinutes: number } | null
+  links?: ReactNode
 }) {
   const router = useRouter()
   const current = videos.find((v) => v.id === currentVideoId)!
@@ -711,6 +713,8 @@ export function WatchView({
             transition={{ type: "spring", stiffness: 90, damping: 20 }}
           />
         </div>
+
+        {links}
 
         {/* Notes get the full width under the video — a real writing surface,
             wired to the player for insert-timestamp and click-to-seek. */}
