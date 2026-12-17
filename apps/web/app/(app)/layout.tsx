@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
-import { ListTodo } from "lucide-react"
+import { ListTodo, Route } from "lucide-react"
 
 import { Button } from "@workspace/ui/components/button"
 
@@ -30,6 +30,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             >
               <ListTodo className="text-brand size-4" />
               <span className="hidden sm:inline">Tasks</span>
+            </Link>
+            <Link
+              href="/courses"
+              className="text-foreground hover:bg-secondary inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors"
+            >
+              <Route className="text-brand size-4" />
+              <span className="hidden sm:inline">Courses</span>
             </Link>
             {/*
             <Link

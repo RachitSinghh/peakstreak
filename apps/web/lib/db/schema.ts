@@ -201,6 +201,35 @@ export const userPlaylists = pgTable(
   ],
 )
 
+export const courses = pgTable(
+  "courses",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    shareAlias: text("share_alias").unique(),
+    shortUrl: text("short_url"),
+    ...timestamps,
+  },
+  (t) => [index("courses_user_idx").on(t.userId)],
+)
+
+export const coursePlaylists = pgTable(
+  "course_playlists",
+  {
+    courseId: uuid("course_id")
+      .notNull()
+      .references(() => courses.id, { onDelete: "cascade" }),
+    userPlaylistId: uuid("user_playlist_id")
+      .notNull()
+      .references(() => userPlaylists.id, { onDelete: "cascade" }),
+    position: integer("position").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.courseId, t.userPlaylistId] })],
+)
+
 export const videoProgress = pgTable(
   "video_progress",
   {
