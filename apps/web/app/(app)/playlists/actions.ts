@@ -8,6 +8,7 @@ import { z } from "zod"
 import { track } from "@/lib/analytics"
 import { requireUserId } from "@/lib/auth"
 import { requireEnrollment } from "@/lib/dashboard"
+import { continuePath } from "@/lib/progress"
 import { db, schema } from "@/lib/db"
 import { isValidPlaybackSpeed, validatePace, type Pace } from "@/lib/pace"
 import { clonePlaylistRow, upsertEnrollment } from "@/lib/playlist-clone"
@@ -35,8 +36,8 @@ async function enrollUserInPlaylist(
   pace: Pace,
   playbackSpeed: number,
 ): Promise<never> {
-  await upsertEnrollment(userId, playlist, pace, playbackSpeed)
-  redirect("/dashboard")
+  const enrollmentId = await upsertEnrollment(userId, playlist, pace, playbackSpeed)
+  redirect(await continuePath(enrollmentId))
 }
 
 export async function enrollInPlaylist(input: z.infer<typeof enrollSchema>): Promise<EnrollState> {
@@ -216,7 +217,7 @@ export async function addVideosToCustomPlaylist(
   }
 
   revalidatePath("/dashboard")
-  redirect("/dashboard")
+  redirect(await continuePath(enrollmentId))
 }
 
 const reorderSchema = z.object({
