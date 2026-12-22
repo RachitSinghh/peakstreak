@@ -11,7 +11,6 @@ import {
   CheckCircle2,
   ExternalLink,
   ListPlus,
-  ListVideo,
   Maximize2,
   Minimize2,
   Play,
@@ -122,6 +121,20 @@ export function WatchView({
   const [busy, setBusy] = useState(false)
   // Theatre mode: drop the sidebar so the player gets full width, no fullscreen needed.
   const [theatreMode, setTheatreMode] = useState(false)
+  const [stacked, setStacked] = useState(false)
+  const theatreTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => () => clearTimeout(theatreTimer.current), [])
+
+  function toggleTheatre() {
+    clearTimeout(theatreTimer.current)
+    if (theatreMode) {
+      setStacked(false)
+      theatreTimer.current = setTimeout(() => setTheatreMode(false), 50)
+    } else {
+      setTheatreMode(true)
+      theatreTimer.current = setTimeout(() => setStacked(true), 300)
+    }
+  }
   const pomodoro = usePomodoro()
   // The incomplete task linked to this video: server-provided, or captured
   // from the add-POST response. Presence drives Add-to-tasks → Start-focus.
@@ -481,7 +494,13 @@ export function WatchView({
   )
 
   return (
-    <div className={cn("grid gap-6", !theatreMode && "lg:grid-cols-[minmax(0,1fr)_340px]")}>
+    <div
+      className={cn(
+        "grid gap-6 lg:transition-[grid-template-columns,column-gap] lg:duration-300 lg:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+        !stacked && "lg:grid-cols-[minmax(0,1fr)_340px]",
+        theatreMode && !stacked && "lg:grid-cols-[minmax(0,1fr)_0px] lg:gap-x-0",
+      )}
+    >
       <div className="flex min-w-0 flex-col gap-4">
         <div className="flex items-center gap-2">
           <Link
@@ -498,7 +517,7 @@ export function WatchView({
             <Button
               variant="outline"
               size="sm"
-              onClick={() => setTheatreMode((v) => !v)}
+              onClick={toggleTheatre}
               aria-label={theatreMode ? "Exit theatre mode" : "Theatre mode"}
               title={theatreMode ? "Exit theatre mode" : "Theatre mode — widen the player"}
             >
@@ -731,12 +750,13 @@ export function WatchView({
         />
       </div>
 
-      <div className="flex flex-col gap-4 lg:sticky lg:top-20 lg:self-start">
+      <div
+        className={cn(
+          "flex flex-col gap-4 lg:sticky lg:top-20 lg:self-start lg:transition-[opacity,transform] lg:duration-300 lg:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+          theatreMode && !stacked && "lg:pointer-events-none lg:translate-x-6 lg:overflow-hidden lg:opacity-0",
+        )}
+      >
         <div className="border-border bg-card flex flex-col rounded-xl border">
-          <div className="text-muted-foreground flex items-center gap-2 px-4 py-3 text-sm font-medium">
-            <ListVideo className="size-4" />
-            Up next
-          </div>
           <UpNextList
             videos={videos}
             enrollmentId={enrollmentId}
