@@ -11,6 +11,7 @@ import { requireEnrollment } from "@/lib/dashboard"
 import { db, schema } from "@/lib/db"
 import { isValidPlaybackSpeed, validatePace, type Pace } from "@/lib/pace"
 import { clonePlaylistRow, upsertEnrollment } from "@/lib/playlist-clone"
+import { removeVideos, type RemoveVideosResult } from "@/lib/playlist-edit"
 import { fetchVideosByIds } from "@/lib/youtube/client"
 import { createCustomPlaylist, getOrSyncPlaylist } from "@/lib/youtube/cache"
 import { parsePlaylistInput, parseVideoInput } from "@/lib/youtube/url"
@@ -283,6 +284,16 @@ export async function reorderCustomPlaylistVideos(
 
   revalidatePath("/dashboard")
   return {}
+}
+
+export async function removeVideosAction(
+  enrollmentId: string,
+  videoIds: string[],
+): Promise<RemoveVideosResult> {
+  const userId = await requireUserId()
+  const result = await removeVideos(userId, enrollmentId, videoIds)
+  if (!("error" in result)) revalidatePath("/dashboard")
+  return result
 }
 
 /** Soft delete: hides the playlist but keeps every progress row. */
