@@ -12,7 +12,7 @@ export function SaveSharedButton({ alias }: { alias: string }) {
 
   function save() {
     startTransition(async () => {
-      // Resolves only on error — success redirects to /dashboard server-side.
+      // Resolves only on error — success redirects to the playlist server-side.
       const result = await cloneSharedPlaylist(alias)
       if (result?.error) toast.error(result.error)
     })

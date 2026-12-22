@@ -275,6 +275,11 @@ export function computeEta(input: EtaInput): Eta {
   }
 }
 
+export async function continuePath(userPlaylistId: string): Promise<string> {
+  const next = await nextUnwatchedVideo(userPlaylistId)
+  return next ? `/playlists/${userPlaylistId}/watch/${next.videoId}` : "/dashboard"
+}
+
 /** Deep-link target for "Continue": the lowest-position uncompleted video. */
 export async function nextUnwatchedVideo(userPlaylistId: string) {
   const enrollment = await db.query.userPlaylists.findFirst({
