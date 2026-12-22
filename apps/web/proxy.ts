@@ -7,6 +7,7 @@ import { NextResponse, type NextRequest } from "next/server"
 const PROTECTED_PAGE_PREFIXES = [
   "/dashboard",
   "/playlists",
+  "/courses",
   "/archived",
   "/completed",
   "/settings",
