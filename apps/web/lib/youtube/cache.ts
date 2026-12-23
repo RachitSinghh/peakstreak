@@ -170,7 +170,20 @@ export async function getOrSyncPlaylist(youtubePlaylistId: string): Promise<Cach
     return playlistRow!
   })
 
+  await reopenFinishedEnrollments(playlist.id)
   return { playlist, videos: await loadFromDb(playlist.id), fromCache: false }
+}
+
+export async function reopenFinishedEnrollments(playlistId: string): Promise<void> {
+  await db.execute(sql`
+    update user_playlists set status = 'active', completed_at = null, updated_at = now()
+    where playlist_id = ${playlistId} and status = 'completed'
+      and (
+        select count(*) from video_progress vp
+        join playlist_videos pv on pv.video_id = vp.video_id and pv.playlist_id = ${playlistId}
+        where vp.user_playlist_id = user_playlists.id and vp.is_completed
+      ) < (select video_count from playlists where id = ${playlistId})
+  `)
 }
 
 /**
