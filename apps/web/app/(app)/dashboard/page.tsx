@@ -1,11 +1,13 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { after } from "next/server"
 import { ListPlus } from "lucide-react"
 
 import { Button } from "@workspace/ui/components/button"
 
 import { requireUserId } from "@/lib/auth"
 import { getDashboard, type DashboardEnrollment } from "@/lib/dashboard"
+import { refreshUserPlaylists } from "@/lib/playlist-refresh"
 import { PlaylistCard } from "@/components/playlist-card"
 import { StreakStrip } from "@/components/streak-strip"
 import { WatchHistorySync } from "@/components/watch-history-sync"
@@ -37,6 +39,7 @@ function toCardProps(e: DashboardEnrollment) {
 
 export default async function DashboardPage() {
   const userId = await requireUserId()
+  after(() => refreshUserPlaylists(userId))
   const { active, completed, streak } = await getDashboard(userId)
 
   // Archived playlists live on their own page, so they don't count here.

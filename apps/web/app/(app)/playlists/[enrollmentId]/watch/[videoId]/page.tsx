@@ -2,12 +2,14 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
+import { after } from "next/server"
 import { and, asc, eq } from "drizzle-orm"
 import { ClipboardList } from "lucide-react"
 
 import { requireUserId } from "@/lib/auth"
 import { db, schema } from "@/lib/db"
 import { requireEnrollment } from "@/lib/dashboard"
+import { refreshUserPlaylists } from "@/lib/playlist-refresh"
 import { getTodosForVideo } from "@/lib/todos"
 import { VideoLinks } from "@/components/video-links"
 import { WatchView } from "@/components/watch-view"
@@ -20,6 +22,7 @@ export default async function WatchPage({
   params: Promise<{ enrollmentId: string; videoId: string }>
 }) {
   const userId = await requireUserId()
+  after(() => refreshUserPlaylists(userId))
   const { enrollmentId, videoId } = await params
 
   const enrollment = await requireEnrollment(userId, enrollmentId)

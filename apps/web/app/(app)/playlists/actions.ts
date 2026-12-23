@@ -14,7 +14,11 @@ import { isValidPlaybackSpeed, validatePace, type Pace } from "@/lib/pace"
 import { clonePlaylistRow, upsertEnrollment } from "@/lib/playlist-clone"
 import { removeVideos, type RemoveVideosResult } from "@/lib/playlist-edit"
 import { fetchVideosByIds } from "@/lib/youtube/client"
-import { createCustomPlaylist, getOrSyncPlaylist } from "@/lib/youtube/cache"
+import {
+  createCustomPlaylist,
+  getOrSyncPlaylist,
+  reopenFinishedEnrollments,
+} from "@/lib/youtube/cache"
 import { parsePlaylistInput, parseVideoInput } from "@/lib/youtube/url"
 import { generateAlias, resolveAlias, shareUrlFor } from "@/lib/playlist-share"
 
@@ -216,6 +220,7 @@ export async function addVideosToCustomPlaylist(
     return { error: "Those videos are already in this playlist." }
   }
 
+  await reopenFinishedEnrollments(playlistId)
   revalidatePath("/dashboard")
   redirect(await continuePath(enrollmentId))
 }
