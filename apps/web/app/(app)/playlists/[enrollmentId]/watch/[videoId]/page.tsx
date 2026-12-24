@@ -11,6 +11,7 @@ import { db, schema } from "@/lib/db"
 import { requireEnrollment } from "@/lib/dashboard"
 import { refreshUserPlaylists } from "@/lib/playlist-refresh"
 import { getTodosForVideo } from "@/lib/todos"
+import { VideoChapters } from "@/components/video-chapters"
 import { VideoLinks } from "@/components/video-links"
 import { WatchView } from "@/components/watch-view"
 
@@ -112,9 +113,14 @@ export default async function WatchPage({
             : null
         }
         links={
-          <Suspense fallback={null}>
-            <VideoLinks videoId={videoId} />
-          </Suspense>
+          <>
+            <Suspense fallback={null}>
+              <VideoChapters videoId={videoId} />
+            </Suspense>
+            <Suspense fallback={null}>
+              <VideoLinks videoId={videoId} />
+            </Suspense>
+          </>
         }
       />
     </>

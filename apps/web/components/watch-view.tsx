@@ -26,6 +26,7 @@ import { UpNextList } from "@/components/up-next-list"
 import { usePomodoro } from "@/hooks/use-pomodoro"
 import { formatDuration } from "@/lib/pace"
 import { cyclesForTask } from "@/lib/pomodoro"
+import { SEEK_EVENT } from "@/lib/seek-event"
 import { formatClock } from "@/lib/time"
 
 /* ── YouTube IFrame Player API (official embed only, per ToS) ── */
@@ -166,6 +167,14 @@ export function WatchView({
   const [furthestSeconds, setFurthestSeconds] = useState(resumePositionSeconds)
 
   const playerRef = useRef<YTPlayer | null>(null)
+
+  useEffect(() => {
+    function seekFromEvent(event: Event) {
+      playerRef.current?.seekTo((event as CustomEvent<number>).detail, true)
+    }
+    window.addEventListener(SEEK_EVENT, seekFromEvent)
+    return () => window.removeEventListener(SEEK_EVENT, seekFromEvent)
+  }, [])
   const containerRef = useRef<HTMLDivElement>(null)
   // Unsent watched seconds (content-time: wall-clock × playback rate).
   const pendingRef = useRef(0)
