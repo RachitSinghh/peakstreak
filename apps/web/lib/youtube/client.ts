@@ -156,6 +156,19 @@ export async function fetchVideoDescription(videoId: string): Promise<string | n
   return data.items?.[0]?.snippet?.description ?? null
 }
 
+export async function fetchTopComments(videoId: string): Promise<string[]> {
+  const data = (await ytFetch("commentThreads", {
+    part: "snippet",
+    videoId,
+    order: "relevance",
+    maxResults: "20",
+    textFormat: "plainText",
+  })) as {
+    items?: Array<{ snippet?: { topLevelComment?: { snippet?: { textDisplay?: string } } } }>
+  }
+  return (data.items ?? []).map((i) => i.snippet?.topLevelComment?.snippet?.textDisplay ?? "")
+}
+
 /**
  * Fetch metadata for a hand-picked set of video IDs, in caller order, skipping
  * unavailable ones. Positions are re-packed. Powers custom playlists (PS-18).
